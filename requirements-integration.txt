@@ -1,0 +1,5 @@
+graphql-core==3.2.14
+grpcio==1.86.0
+grpcio-tools==1.86.0
+websockets==17.0.1
+playwright==1.66.0

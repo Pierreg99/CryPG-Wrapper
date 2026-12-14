@@ -74,6 +74,8 @@ def invoke(request,approval,ledger,*,key=None,live=False,transport=None):
     body=request.body()
     if not live: raise PermissionError("live mode disabled")
     if not isinstance(key,str) or not key or any(c in key for c in "\r\n"): raise PermissionError("credential required")
+    if request.provider=="gemini" and not re.fullmatch(r"[A-Za-z0-9_.-]{1,100}",request.model): raise ValueError("Gemini model ID")
+    if request.provider=="ollama" and transport is None: raise PermissionError("Ollama transport requires separate offline-daemon verification")
     ledger.reserve(request,approval)
     # Reserve even when transport fails: billing may have occurred.
     if transport is not None: return transport(body,key)

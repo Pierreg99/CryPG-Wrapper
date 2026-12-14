@@ -8,3 +8,5 @@ Wave 2: local MCP tool allowlist, strict JSON parsing, local manifest and provid
 Wave 3: HTTP binds loopback and requires bearer token. OpenAI live mode is off by default; approval is request-specific and in-memory estimate only, not a financial guarantee. No credential persistence. HMAC shared-secret manifests are not public-key signatures. See docs/WAVE3.md.
 
 Wave 4: Ed25519 verification uses a trusted OpenSSL executable and operator-pinned public key. The subprocess adapter is a boundary only, not OS-level isolation. Provider estimates are not enforced billing limits; no live calls in CI. See docs/WAVE4.md.
+
+Wave 5: GraphQL/gRPC/WebSocket loopback only, bearer authorization, bounded request sizes. No public deployment. No automatic provider execution. Integration dependencies and browser are test-only; full sandbox and independent audit remain open.

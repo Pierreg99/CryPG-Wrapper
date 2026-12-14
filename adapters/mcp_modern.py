@@ -12,6 +12,8 @@ def handle(req):
         if data is not None: value["data"]=data
         return {"jsonrpc":"2.0","id":ident,"error":value}
     def result(value):
+        value=dict(value)
+        value.setdefault("_meta",{})["io.modelcontextprotocol/serverInfo"]={"name":"crypg-wrapper","version":"0.1.0"}
         return {"jsonrpc":"2.0","id":ident,"result":value}
     if not isinstance(req,dict) or req.get("jsonrpc")!="2.0" or not isinstance(req.get("method"),str):
         return error(-32600,"Invalid Request")

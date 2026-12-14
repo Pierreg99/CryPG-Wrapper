@@ -15,9 +15,9 @@
 |---|---|---|
 | Rust ABI v1, 17 generator targets | REST loopback, MCP legacy + modern subset | Historical CI evidence |
 | CLI, native bindings, WASM | Provider request contracts, explicit approval | Ed25519 verification, HMAC |
-| Studio DAG planner | GraphQL/gRPC/WS schemas and handlers | Cargo SBOM, seeded tests, benchmark |
+| Studio DAG planner | GraphQL/gRPC/WS loopback transports (tests pending) | Cargo SBOM, seeded tests, benchmark |
 
-**Status:** prototype, no release approval. See [Wave 4](docs/WAVE4.md), [binding matrix](docs/BINDINGS.md), [architecture](docs/ARCHITECTURE.md), [Wave 3 evidence](docs/EVIDENCE-WAVE3.md), [100-phase status](docs/ROADMAP.md). All new regression gates pending at commit.
+**Status:** prototype, no release approval. See [Wave 5](docs/WAVE5.md), [Wave 4 evidence](docs/EVIDENCE-WAVE4.md), [Wave 4](docs/WAVE4.md), [binding matrix](docs/BINDINGS.md), [architecture](docs/ARCHITECTURE.md), [Wave 3 evidence](docs/EVIDENCE-WAVE3.md), [100-phase status](docs/ROADMAP.md). All new regression gates pending at commit.
 
 ## Quickstart
 ```sh
@@ -29,7 +29,7 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 python3 scripts/sbom.py
 python3 scripts/benchmark.py target/debug/crypg-wrap
 ```
-Serve Studio locally: `python3 -m http.server 8000 --bind 127.0.0.1`, then open `/studio/`. Graph planning does not execute pipelines. WASM preview accepts only trusted local builds.
+Serve Studio locally: `python3 -m http.server 8000 --bind 127.0.0.1`, then open `/studio/`. Visual SVG graph planning does not execute pipelines. Local network and Chromium test steps are in CI. WASM preview accepts only trusted local builds.
 
 ## 20 engineering domains
 Core · Native FFI · Language bindings · API · AI · MCP · CLI · Database · Desktop · Mobile · Web/WASM · Gaming · Hardware · Libraries · Generator · Studio · Registry · Security · Benchmark · Masterclass/DevOps.
