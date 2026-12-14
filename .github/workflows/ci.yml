@@ -85,6 +85,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_wave10.py
           python3 -m unittest discover -s tests -p test_wave12.py
           python3 -m unittest discover -s tests -p test_wave13.py
+          python3 -m unittest discover -s tests -p test_wave14.py
           python3 scripts/sbom.py > target/sbom.cdx.json
           python3 -m json.tool target/sbom.cdx.json > /dev/null
           python3 scripts/benchmark.py target/debug/crypg-wrap
@@ -200,13 +201,19 @@ jobs:
           retention-days: 7
       - name: Host ABI matrix Linux
         if: runner.os == 'Linux' && !cancelled()
-        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.so
+        run: |
+          python3 tests/abi_matrix.py target/debug/libwrapper_core.so
+          python3 tests/ownership_smoke.py target/debug/libwrapper_core.so
       - name: Host ABI matrix Windows
         if: runner.os == 'Windows' && !cancelled()
-        run: python tests/abi_matrix.py target/debug/wrapper_core.dll
+        run: |
+          python tests/abi_matrix.py target/debug/wrapper_core.dll
+          python tests/ownership_smoke.py target/debug/wrapper_core.dll
       - name: Host ABI matrix macOS
         if: runner.os == 'macOS' && !cancelled()
-        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.dylib
+        run: |
+          python3 tests/abi_matrix.py target/debug/libwrapper_core.dylib
+          python3 tests/ownership_smoke.py target/debug/libwrapper_core.dylib
       - name: Additional installed language smoke tests
         if: runner.os == 'Linux' && !cancelled()
         run: |
@@ -239,6 +246,7 @@ jobs:
           if [[ -s target/postgres-sbom.cdx.json ]]; then boms+=(target/postgres-sbom.cdx.json); fi
           python3 scripts/combined_sbom.py "${boms[@]}" > target/combined-sbom.cdx.json
           python3 scripts/toolchain_inventory.py > target/toolchain-versions.json
+          python3 scripts/os_inventory.py > target/os-packages.cdx.json
           python3 -m json.tool target/combined-sbom.cdx.json > /dev/null
       - name: Archive combined package inventory
         if: runner.os == 'Linux' && !cancelled()
@@ -249,6 +257,7 @@ jobs:
             target/combined-sbom.cdx.json
             target/ts-tool/package-lock.json
             target/toolchain-versions.json
+            target/os-packages.cdx.json
             target/luajit-package-hashes.txt
             target/zig-archive-sha256.txt
             target/dart-archive-sha256.txt
@@ -268,6 +277,14 @@ jobs:
         run: |
           python scripts/package_desktop.py target/debug/wrapper_core.dll
           python scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+      - name: Desktop Windows Tk GUI smoke
+        if: runner.os == 'Windows' && success()
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          if python -c 'import tkinter; root=tkinter.Tk(); root.destroy()' >/dev/null 2>&1; then
+            python scripts/verify_desktop_bundle.py target/crypg-desktop.zip --ui
+          else echo 'NOT_RUN: Windows Tk/display prerequisites missing'; fi
       - name: Desktop bundle macOS native runtime
         if: runner.os == 'macOS' && !cancelled()
         run: |

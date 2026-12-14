@@ -1,0 +1,67 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Master Wave 14",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "a060f62a1426131fbc50bd0ab49c2c4ec340874a",
+    "pr": 8
+  },
+  "permission": "bounded existing draft branch and CI; no permission escalation, merge or paid calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "actual exact-head three-host CI and extended evidence",
+      "status": "PASS",
+      "evidence": [
+        "49421066489",
+        "49421066266"
+      ]
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "actual mobile device/emulator execution",
+      "status": "BLOCKED",
+      "evidence": [
+        "iOS build passed; emulator KVM/image missing; no device"
+      ]
+    },
+    {
+      "id": "native",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "runtime EGL and ownership tests",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "release",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "native",
+        "mobile"
+      ],
+      "acceptance": "authorized signed provenance and independent review",
+      "status": "BLOCKED",
+      "evidence": [
+        "no authorized release signing key or attestation permission"
+      ]
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

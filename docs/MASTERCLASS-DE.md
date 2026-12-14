@@ -49,3 +49,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Astra Master-Welle 13
 [WAVE13](WAVE13.md): nativer EGL/GLES-Readback, Dart-SDK-Prüfung mit festem Hash und unsignierte Build-Nachweise. Hardwarebeschleunigung bleibt unbekannt.
+
+## Astra Master-Welle 14
+[WAVE14](WAVE14.md): EGL-Runtime ohne Header, explizite Library Ownership, Ed25519-Signaturprüfung und OS-Paketinventar. Keine vertrauenswürdige Release-Signatur ohne extern autorisierten Schlüssel.
