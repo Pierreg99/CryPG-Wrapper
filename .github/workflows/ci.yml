@@ -16,7 +16,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
       - run: rustup toolchain install stable --profile minimal
@@ -85,8 +85,12 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           python3 -m unittest discover -s tests -p test_wave5_security.py
+          python3 -m unittest discover -s tests -p test_wave7_supply.py
           python3 -m venv target/integration-venv
-          target/integration-venv/bin/python -m pip install --disable-pip-version-check -r requirements-integration.txt
+          target/integration-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/integration-install-report.json -r requirements-integration.lock.txt
+          python3 scripts/hash_lock_from_report.py target/integration-install-report.json requirements-integration.lock.txt > target/integration-hashed.lock.txt
+          target/integration-venv/bin/python -m pip check
+          target/integration-venv/bin/python -m pip freeze > target/python-resolved.txt
           target/integration-venv/bin/python -m unittest discover -s tests -p integration_network.py
           target/integration-venv/bin/python scripts/integration_sbom.py > target/python-sbom.cdx.json
           target/integration-venv/bin/python -m playwright install chromium
@@ -95,7 +99,101 @@ jobs:
         if: runner.os == 'Linux' && !cancelled()
         run: |
           bash scripts/build_android.sh
+          (cd target/android-jni/arm64-v8a && sha256sum *.so > SHA256SUMS)
+      - name: Android debug APK
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          bash scripts/package_android_apk.sh
+          python3 scripts/artifact_manifest.py target/android-apk/crypg-debug.apk target/android-jni/arm64-v8a/libwrapper_core.so target/android-jni/arm64-v8a/libcrypg_jni.so > target/android-apk/build-manifest.json
       - name: iOS static XCFramework build
         if: runner.os == 'macOS' && !cancelled()
         run: |
           bash scripts/build_ios.sh
+      - name: Wave 6 negative sandbox test
+        if: runner.os == 'Linux' && !cancelled()
+        run: python3 -m unittest discover -s tests -p test_wave6.py
+      - name: Archive Android ARM64 binaries
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-android-arm64-libs
+          path: target/android-jni/arm64-v8a/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Archive debug APK
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-android-debug-apk
+          path: target/android-apk/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Archive iOS framework
+        if: runner.os == 'macOS' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-ios-xcframework
+          path: target/CryPGNative.xcframework/
+          if-no-files-found: error
+          retention-days: 7
+      - name: Archive dependency inventories
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-dependency-inventories
+          path: |
+            target/sbom.cdx.json
+            target/python-sbom.cdx.json
+            target/python-resolved.txt
+            target/integration-hashed.lock.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Official MCP SDK stdio smoke
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          python3 -m venv target/mcp-venv
+          target/mcp-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/mcp-install-report.json -r requirements-mcp-sdk.lock.txt
+          python3 scripts/hash_lock_from_report.py target/mcp-install-report.json requirements-mcp-sdk.lock.txt > target/mcp-hashed.lock.txt
+          target/mcp-venv/bin/python -m pip check
+          target/mcp-venv/bin/python -m pip freeze > target/mcp-resolved.txt
+          target/mcp-venv/bin/python scripts/integration_sbom.py > target/mcp-sbom.cdx.json
+          target/mcp-venv/bin/python tests/mcp_sdk_smoke.py
+      - name: CSharp native smoke
+        if: runner.os == 'Linux' && !cancelled()
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: '1'
+          DOTNET_NOLOGO: '1'
+        run: |
+          export LD_LIBRARY_PATH="$PWD/target/debug${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          dotnet run --project tests/csharp/Smoke.csproj
+      - name: Kotlin host JNI smoke
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          if ! command -v kotlinc >/dev/null; then echo 'NOT_RUN: Kotlin compiler unavailable'; exit 0; fi
+          kotlinc -classpath /tmp/crypg-java bindings/kotlin/Wrapper.kt tests/KotlinSmoke.kt -include-runtime -d /tmp/crypg-kotlin.jar
+          java -Djava.library.path=/tmp -cp /tmp/crypg-kotlin.jar:/tmp/crypg-java KotlinSmokeKt
+      - name: Swift host ABI smoke
+        if: runner.os == 'macOS' && !cancelled()
+        run: |
+          swiftc -I bindings/swift -L target/debug -Xlinker -rpath -Xlinker "$PWD/target/debug" bindings/swift/Wrapper.swift tests/SwiftSmoke.swift -o /tmp/crypg-swift
+          /tmp/crypg-swift
+      - name: Archive MCP dependency inventory
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-mcp-dependency-inventory
+          path: |
+            target/mcp-resolved.txt
+            target/mcp-sbom.cdx.json
+            target/mcp-hashed.lock.txt
+          if-no-files-found: error
+          retention-days: 7
+      - name: Host ABI matrix Linux
+        if: runner.os == 'Linux' && !cancelled()
+        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.so
+      - name: Host ABI matrix Windows
+        if: runner.os == 'Windows' && !cancelled()
+        run: python tests/abi_matrix.py target/debug/wrapper_core.dll
+      - name: Host ABI matrix macOS
+        if: runner.os == 'macOS' && !cancelled()
+        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.dylib

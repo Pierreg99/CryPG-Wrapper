@@ -29,6 +29,9 @@ class Wave4(unittest.TestCase):
         def call(method,params=None,version=VERSION):
             return handle({"jsonrpc":"2.0","id":1,"method":method,"params":{"_meta":{VERSION_KEY:version},**(params or {})}})
         self.assertEqual(call("server/discover")["result"]["supportedVersions"],[VERSION])
+        for method in ("server/discover","tools/list"):
+            self.assertEqual(call(method)["result"]["cacheScope"],"private")
+            self.assertEqual(call(method)["result"]["ttlMs"],0)
         self.assertEqual(call("tools/list",version="old")["error"]["code"],-32022)
         self.assertEqual(call("tools/call",{"name":"add","arguments":{"a":20,"b":22}})["result"]["content"][0]["text"],"42")
         self.assertIn("error",call("tools/call",{"name":"shell"}))

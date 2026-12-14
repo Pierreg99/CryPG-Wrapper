@@ -13,6 +13,9 @@ def handle(req):
         return {"jsonrpc":"2.0","id":ident,"error":value}
     def result(value):
         value=dict(value)
+        if req.get("method") in ("server/discover","tools/list"):
+            value["cacheScope"]="private"
+            value["ttlMs"]=0
         value.setdefault("_meta",{})["io.modelcontextprotocol/serverInfo"]={"name":"crypg-wrapper","version":"0.1.0"}
         return {"jsonrpc":"2.0","id":ident,"result":value}
     if not isinstance(req,dict) or req.get("jsonrpc")!="2.0" or not isinstance(req.get("method"),str):

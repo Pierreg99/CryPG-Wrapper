@@ -1,0 +1,7 @@
+# Historical Wave 5 evidence
+PR #4 head aedf8beb5025c619c2956b395bea136045c9fbe9. [CI run 49407768540](https://github.com/Pierreg99/CryPG-Wrapper/actions/runs/49407768540).
+Linux job 152074487920 and Windows job 152074487234 completed successfully; macOS 152074487804 queued at inspection. Linux: six Rust core tests, one CLI, one Python native test, five local adapters, three wave 3 tests, six wave 4 tests, two wave 5 security tests and three actual network integration tests passed. Chromium graph and trusted WASM smoke passed. Android NDK built two AArch64 ELF shared libraries:
+- libwrapper_core.so SHA-256 daee223115a07529d5b922fe8dbcfc89f3fffc11e4b3d461cf29426cb0dc32ae
+- libcrypg_jni.so SHA-256 9500dbc18bf48643730e8969a5122ac3af26beaacc82c1c1f6e1167dfa7ef142
+No artifacts archived by run (API returned empty list). APK, iOS build, emulator/device acceptance not established. No failed jobs observed; queued macOS is not a proven code failure.
+Scoped phase acceptance: 046 authenticated loopback REST, 047 GraphQL, 048 unary gRPC, 049 WebSocket message transport, 067 offline Studio, 069 graph editor, 070 WASM runtime bridge, 074 Chromium WASM smoke. These refer only to the tested scope and historical commit. Phase 050 MCP remains partial (no SDK conformance), 072 Android build not device acceptance, 073 iOS queued, 085 inventories not full SBOM, 086 seeded tests not coverage-guided fuzzing. No release approval.

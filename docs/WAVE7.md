@@ -1,0 +1,7 @@
+# Wave 7 / Welle 7
+1. MCP SDK v2.3.0 diagnosed ListToolsResult validation error. Both server/discover and tools/list now declare private cache scope and zero TTL, consistent with official SDK cache defaults. Regression and actual SDK smoke remain required: https://py.sdk.modelcontextprotocol.io/client/caching/
+2. SDK Linux version snapshot generated from the actual successful pip install log; hash lock and other platform resolution remain open. Python inventories now include installed declared dependency edges (not marker-evaluated); system/NDK/browser/toolchain SBOM incomplete.
+3. Actual Wave 6 debug APK and ARM64 archive IDs documented. To run on a disposable authorized ARM64 device: set ANDROID_SERIAL and run bash scripts/android_device_smoke.sh /path/to/crypg-debug.apk. Installs APK, verifies UI result, stops app, does not uninstall. Device test not executed here.
+4. Existing iOS/Swift gates remain pending macOS runner. Host ABI checks added for all three OSes. Extended sandbox/fuzz workflow now triggers on relevant PR file changes with existing 18-minute cap; no fallback to unsandboxed execution, no positive claim yet. Separate CI jobs can overlap; no extra retries.
+5. No paid provider request, publishing, merge or release approval. See historical evidence for exact archive IDs and expiry.
+DE: Kein bestandener Gesamtworkflow behauptet; MCP-Korrektur muss im offiziellen SDK erneut bestehen. Geräteabnahmen, vollständige SBOM, unabhängige Sicherheitsprüfung und Release-Freigabe bleiben offen.

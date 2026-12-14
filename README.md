@@ -15,9 +15,9 @@
 |---|---|---|
 | Rust ABI v1, 17 generator targets | REST loopback, MCP legacy + modern subset | Historical CI evidence |
 | CLI, native bindings, WASM | Provider request contracts, explicit approval | Ed25519 verification, HMAC |
-| Studio DAG planner | GraphQL/gRPC/WS loopback transports (tests pending) | Cargo SBOM, seeded tests, benchmark |
+| Studio DAG planner | GraphQL/gRPC/WS loopback (Wave 5 passed) | Cargo SBOM, seeded tests, benchmark |
 
-**Status:** prototype, no release approval. See [Wave 5](docs/WAVE5.md), [Wave 4 evidence](docs/EVIDENCE-WAVE4.md), [Wave 4](docs/WAVE4.md), [binding matrix](docs/BINDINGS.md), [architecture](docs/ARCHITECTURE.md), [Wave 3 evidence](docs/EVIDENCE-WAVE3.md), [100-phase status](docs/ROADMAP.md). All new regression gates pending at commit.
+**Status:** prototype, no release approval. See [Wave 7 follow-up](docs/WAVE7-FOLLOWUP.md), [Wave 7 evidence](docs/EVIDENCE-WAVE7.md), [Wave 7](docs/WAVE7.md), [Wave 6 evidence](docs/EVIDENCE-WAVE6.md), [Wave 6](docs/WAVE6.md), [Wave 5 evidence](docs/EVIDENCE-WAVE5.md), [Wave 5](docs/WAVE5.md), [Wave 4 evidence](docs/EVIDENCE-WAVE4.md), [Wave 4](docs/WAVE4.md), [binding matrix](docs/BINDINGS.md), [architecture](docs/ARCHITECTURE.md), [Wave 3 evidence](docs/EVIDENCE-WAVE3.md), [100-phase status](docs/ROADMAP.md). Wave 7 historical Linux/Windows passed, including APK archives, official MCP SDK, C#/Kotlin and host ABI. Signed sandbox and instrumented ABI fuzzing passed. macOS/iOS/Swift queued. Device acceptance, full SBOM, independent security audit and release approval remain open. New follow-up tests pending.
 
 ## Quickstart
 ```sh

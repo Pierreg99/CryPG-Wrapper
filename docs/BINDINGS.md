@@ -4,9 +4,9 @@ ABI v1 remains backward compatible. New scalar export returns int64: high word s
 |---|---|---|
 | Rust | SDK example | host tests |
 | C/C++/Python | header, C++ header, ctypes | Linux smoke |
-| C# | P/Invoke | compile/runtime NOT_RUN |
+| C# | P/Invoke | Wave 7 Linux runtime passed |
 | Java | JNI + class | Linux JNI smoke |
-| Kotlin | Java wrapper | compiler/device NOT_RUN |
+| Kotlin | Java wrapper | Wave 7 host JVM passed; Android device NOT_RUN |
 | Swift | C module map | compile/runtime NOT_RUN |
 | Go | cgo | Linux smoke |
 | Ruby | Fiddle | Linux smoke |
