@@ -49,3 +49,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Astra Master Wave 13
 [WAVE13](WAVE13.md): native EGL/GLES readback, pinned Dart SDK verification and unsigned build evidence. Physical acceleration remains unknown.
+
+## Astra Master Wave 14
+[WAVE14](WAVE14.md): headerless EGL runtime, explicit library ownership, Ed25519 verification and OS package inventory. No trusted release signature without an authorized external key.

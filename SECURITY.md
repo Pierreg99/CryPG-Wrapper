@@ -22,3 +22,5 @@ Wave 9: native sandbox /tmp is now an empty read-only mount; no host fallback. L
 Wave 11: benign signed sandbox probe tests temporary-directory write denial. Graphics probe does not query vendor IDs or make network requests. APK manifest validation checks integrity, not authenticity or release authorization. New tests pending.
 
 Wave 12: desktop archive verification is for trusted CI-built bundles only. Exact members and file hashes are checked before execution; hashes are not signatures. Zig fallback uses pinned official digest; no global installation. New tests pending.
+
+Wave 14: library ownership checks a caller-supplied digest but requires a trusted, stable library path; logical close is not forced unloading. Detached release evidence verification requires an externally trusted key; ephemeral CI test signatures do not establish provenance. No additional privileges or paid calls.
