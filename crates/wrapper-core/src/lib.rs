@@ -50,6 +50,13 @@ pub extern "C" fn crypg_add(a: i32, b: i32) -> AddResult {
     }
 }
 
+/// Scalar ABI extension; high word status, low word signed i32 bits.
+#[no_mangle]
+pub extern "C" fn crypg_add_packed(a: i32, b: i32) -> i64 {
+    let r = crypg_add(a, b);
+    (i64::from(r.status) << 32) | i64::from(r.value as u32)
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Capability {
     Local, Network, Paid, NativeLoad,
@@ -120,6 +127,20 @@ pub fn generate(target: &str) -> Result<&'static str, Error> {
         "c" => Ok(C_HEADER),
         "cpp" => Ok(CPP_BINDING),
         "python" => Ok(PYTHON_BINDING),
+        "rust" => Ok(include_str!("../../../crates/wrapper-core/examples/sdk.rs")),
+        "csharp" => Ok(include_str!("../../../bindings/csharp/Wrapper.cs")),
+        "java" => Ok(include_str!("../../../bindings/java/crypg/Wrapper.java")),
+        "kotlin" => Ok(include_str!("../../../bindings/kotlin/Wrapper.kt")),
+        "swift" => Ok(include_str!("../../../bindings/swift/Wrapper.swift")),
+        "go" => Ok(include_str!("../../../bindings/go/wrapper.go")),
+        "ruby" => Ok(include_str!("../../../bindings/ruby/wrapper.rb")),
+        "lua" => Ok(include_str!("../../../bindings/lua/wrapper.lua")),
+        "dart" => Ok(include_str!("../../../bindings/dart/wrapper.dart")),
+        "php" => Ok(include_str!("../../../bindings/php/wrapper.php")),
+        "zig" => Ok(include_str!("../../../bindings/zig/wrapper.zig")),
+        "assembly" => Ok(include_str!("../../../bindings/assembly/wrapper.S")),
+        "javascript" => Ok(include_str!("../../../bindings/javascript/wrapper.mjs")),
+        "typescript" => Ok(include_str!("../../../bindings/typescript/wrapper.d.mts")),
         _ => Err(Error::Unsupported),
     }
 }
@@ -133,6 +154,12 @@ mod tests {
         assert_eq!(crypg_add(20, 22), AddResult { status: 0, value: 42 });
         assert_eq!(crypg_add(i32::MAX, 1).status, 1);
         assert_eq!(checked_add(i32::MIN, -1), Err(Error::Overflow));
+    }
+    #[test]
+    fn packed_abi() {
+        assert_eq!(crypg_add_packed(-42,2) as i32,-40);
+        assert_eq!(crypg_add_packed(i32::MAX,1),1_i64<<32);
+        assert_eq!(crypg_add_packed(i32::MIN,-1),1_i64<<32);
     }
     #[test]
     fn policy_default_deny() {
@@ -164,7 +191,7 @@ mod tests {
     #[test]
     fn generation_is_explicit() {
         assert_eq!(TARGETS.len(), 18);
-        for t in ["c", "cpp", "python"] { assert!(!generate(t).unwrap().is_empty()); }
-        for t in ["crypg", "../etc", "swift"] { assert_eq!(generate(t), Err(Error::Unsupported)); }
+        for t in TARGETS.into_iter().filter(|t| *t != "crypg") { assert!(!generate(t).unwrap().is_empty()); }
+        for t in ["crypg", "../etc", "unknown"] { assert_eq!(generate(t), Err(Error::Unsupported)); }
     }
 }

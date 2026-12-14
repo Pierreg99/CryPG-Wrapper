@@ -18,7 +18,7 @@ fn run(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
             }
             println!("iterations=100000 elapsed_ns={} checksum={checksum}", start.elapsed().as_nanos());
         }
-        _ => return Err("usage: crypg-wrap targets | generate <c|cpp|python> | add <a> <b> | echo <text> | benchmark".into()),
+        _ => return Err("usage: crypg-wrap targets | generate <target> | add <a> <b> | echo <text> | benchmark".into()),
     }
     Ok(())
 }

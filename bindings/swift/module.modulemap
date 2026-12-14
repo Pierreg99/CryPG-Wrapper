@@ -1,0 +1,5 @@
+module CryPGNative {
+    header "../../include/crypg_wrapper.h"
+    link "wrapper_core"
+    export *
+}

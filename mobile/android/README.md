@@ -1,0 +1,2 @@
+# Android integration / Android-Integration
+Use bindings/java/crypg/Wrapper.java, bindings/kotlin/Wrapper.kt and bindings/java/jni.c. Cross-compile wrapper-core for the selected Android NDK target, link the JNI bridge with the NDK compiler and bundle both shared libraries under the matching jniLibs ABI directory. The host-JVM smoke test is not an Android build or device test. Gradle project, NDK pin, signing, emulator and physical device verification remain OPEN. No APK published.

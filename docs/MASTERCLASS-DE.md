@@ -7,3 +7,9 @@
 6. `cargo run -p wrapper-cli -- benchmark`: Laufzeitmessung, kein Vergleichswert.
 7. Registry und Policy: Netzwerk/Kosten standardmäßig verweigert; Einheiten sind kein Geldbudget.
 Weitere Lektionen: siehe Roadmap; keine Behauptung vollständiger Plattformunterstützung.
+
+## Vertiefung Wave 2
+- Scalar-ABI: oberes Wort Status, unteres Wort int32. Siehe BINDINGS.md.
+- Lokale Adapter: `python3 -m unittest discover -s tests -p test_adapters.py`.
+- MCP-Subset: `python3 -m adapters.mcp_stdio`; keine externen Provider.
+- WASM: `rustup target add wasm32-unknown-unknown`, `cargo build -p wrapper-core --target wasm32-unknown-unknown`, `node tests/wasm_smoke.mjs`.
