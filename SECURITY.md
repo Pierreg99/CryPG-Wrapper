@@ -24,3 +24,5 @@ Wave 11: benign signed sandbox probe tests temporary-directory write denial. Gra
 Wave 12: desktop archive verification is for trusted CI-built bundles only. Exact members and file hashes are checked before execution; hashes are not signatures. Zig fallback uses pinned official digest; no global installation. New tests pending.
 
 Wave 14: library ownership checks a caller-supplied digest but requires a trusted, stable library path; logical close is not forced unloading. Detached release evidence verification requires an externally trusted key; ephemeral CI test signatures do not establish provenance. No additional privileges or paid calls.
+
+Wave 15: verifier pins system OpenSSL, validates Ed25519 public-key encoding and rejects duplicate JSON keys. Artifact tree and trust anchor must remain operator controlled. Simulator gate only creates/removes its own disposable simulator; no production signing.

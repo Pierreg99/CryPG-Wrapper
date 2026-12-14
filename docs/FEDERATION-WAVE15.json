@@ -1,0 +1,83 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Master Wave 15",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "1c2f084ccde7d9e59a436650f14fdd77f16b7e0e",
+    "pr": 9,
+    "baseline_tested_head": "6352dc39e6f79870dbad8e0dafeefa47a3f9d3f5"
+  },
+  "permission": "bounded feature branch and existing CI; no permission escalation, merge or paid provider calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "desktop",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "three-host extracted ZIP ABI and Windows GUI",
+      "status": "PASS",
+      "evidence": [
+        "49421066489",
+        "49422776342/152127227783"
+      ]
+    },
+    {
+      "id": "ownership",
+      "owner": "Astra",
+      "depends_on": [],
+      "acceptance": "latest three-host ownership",
+      "status": "BLOCKED",
+      "evidence": [
+        "Windows and Linux step passed; macOS queued"
+      ]
+    },
+    {
+      "id": "native",
+      "owner": "Astra",
+      "depends_on": [],
+      "acceptance": "EGL runtime output",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [],
+      "acceptance": "actual simulator and emulator execution",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "supply",
+      "owner": "MCP-VSKILLS",
+      "depends_on": [],
+      "acceptance": "strict signature verification and coverage report",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "review",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "desktop",
+        "ownership",
+        "native",
+        "mobile",
+        "supply"
+      ],
+      "acceptance": "independent review and authorized trusted release signature",
+      "status": "BLOCKED",
+      "evidence": [
+        "no independent reviewer or release signing authority"
+      ]
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

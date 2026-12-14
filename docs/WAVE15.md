@@ -1,0 +1,6 @@
+# Astra Master Wave 15 / Welle 15
+- Existing arm64 macOS runner only: link a minimal UIKit simulator app against the already built simulator static library, boot a newly created disposable simulator, install and launch it, read native ABI result from app container, clean up only that simulator. Ad hoc simulator signing is not release signing. No image downloads or existing device modifications. If no compatible runtime/type, BLOCKED.
+- Ed25519 verifier checks public-key algorithm, private copies of all verification inputs, strict JSON duplicate rejection and canonical paths. Negative tests for duplicate keys, wrong key type and wrong signature. Trusted key and stable artifact root remain caller-owned; no production signing or new permissions.
+- Inventory coverage file explicitly lists observed package sources and incomplete toolchains. Does not declare full SBOM. Retain OS, combined and release evidence.
+- Windows Tk GUI actually passed in Wave 14. Preserve existing Linux GUI, Android emulator, native EGL and host ownership gates. Independent human review, production signing, license and release approval remain gated.
+DE: Begrenzte iOS-Simulator-Abnahme und strengere Signaturprüfung; keine tatsächliche Gerätefreigabe ohne Logs. Keine zusätzlichen Runner oder Veröffentlichung.
