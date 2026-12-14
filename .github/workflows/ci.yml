@@ -149,8 +149,10 @@ jobs:
         if: runner.os == 'Linux' && !cancelled()
         run: |
           python3 -m venv target/mcp-venv
-          target/mcp-venv/bin/python -m pip install --disable-pip-version-check -r requirements-mcp-sdk.txt
+          target/mcp-venv/bin/python -m pip install --disable-pip-version-check -r requirements-mcp-sdk.lock.txt
           target/mcp-venv/bin/python -m pip check
+          target/mcp-venv/bin/python -m pip freeze > target/mcp-resolved.txt
+          target/mcp-venv/bin/python scripts/integration_sbom.py > target/mcp-sbom.cdx.json
           target/mcp-venv/bin/python tests/mcp_sdk_smoke.py
       - name: CSharp native smoke
         if: runner.os == 'Linux' && !cancelled()
@@ -171,3 +173,22 @@ jobs:
         run: |
           swiftc -I bindings/swift -L target/debug -Xlinker -rpath -Xlinker "$PWD/target/debug" bindings/swift/Wrapper.swift tests/SwiftSmoke.swift -o /tmp/crypg-swift
           /tmp/crypg-swift
+      - name: Archive MCP dependency inventory
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-mcp-dependency-inventory
+          path: |
+            target/mcp-resolved.txt
+            target/mcp-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Host ABI matrix Linux
+        if: runner.os == 'Linux' && !cancelled()
+        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.so
+      - name: Host ABI matrix Windows
+        if: runner.os == 'Windows' && !cancelled()
+        run: python tests/abi_matrix.py target/debug/wrapper_core.dll
+      - name: Host ABI matrix macOS
+        if: runner.os == 'macOS' && !cancelled()
+        run: python3 tests/abi_matrix.py target/debug/libwrapper_core.dylib

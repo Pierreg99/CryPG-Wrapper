@@ -25,3 +25,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Wave 6: artifacts and reproducible gates
 [WAVE6](WAVE6.md): Android debug APK, CI archives, resolved version snapshot and SDK smoke. Signed Linux runtime and coverage-guided fuzzing have a bounded manual gate. No device or release approval.
+
+## Wave 7: evidence over assumptions
+[WAVE7](WAVE7.md): MCP cache metadata, actual APK archives, authorized ARM64 device smoke, SDK version snapshot and host ABI matrix. Extended fuzz/sandbox gates run only on relevant changes or manual dispatch.

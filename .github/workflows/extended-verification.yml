@@ -1,6 +1,13 @@
-name: Extended verification (manual)
+name: Extended verification (bounded)
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/extended-verification.yml'
+      - 'fuzz/**'
+      - 'adapters/native_sandbox.py'
+      - 'tests/sandbox_smoke.py'
+      - 'crates/wrapper-core/**'
 permissions:
   contents: read
 concurrency:
@@ -16,11 +23,20 @@ jobs:
       - run: cargo +stable build --locked --workspace
       - name: Signed Linux sandbox smoke
         run: |
-          test -x /usr/bin/bwrap
+          if ! test -x /usr/bin/bwrap; then echo 'BLOCKED: bubblewrap missing'; exit 1; fi
           PYTHONPATH=. python3 tests/sandbox_smoke.py
       - name: Coverage-guided Rust fuzzing
         if: ${{ !cancelled() }}
         run: |
           rustup toolchain install nightly --profile minimal
           cargo +stable install cargo-fuzz --version 0.13.1 --locked
-          cargo +nightly fuzz run packed_abi -- -max_total_time=20 -max_len=64
+          set -o pipefail
+          cargo +nightly fuzz run packed_abi -- -max_total_time=20 -max_len=64 2>&1 | tee /tmp/crypg-fuzz.log
+      - name: Archive fuzz execution log
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-fuzz-log
+          path: /tmp/crypg-fuzz.log
+          if-no-files-found: error
+          retention-days: 7

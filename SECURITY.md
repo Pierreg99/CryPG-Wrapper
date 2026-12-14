@@ -12,3 +12,5 @@ Wave 4: Ed25519 verification uses a trusted OpenSSL executable and operator-pinn
 Wave 5: GraphQL/gRPC/WebSocket loopback only, bearer authorization, bounded request sizes. No public deployment. No automatic provider execution. Integration dependencies and browser are test-only; full sandbox and independent audit remain open.
 
 Wave 6: debug APK has no network permission; ephemeral signing key is not archived. Native sandbox fails closed if required tooling or signature is missing. No full isolation certification; positive execution gate manual. See docs/WAVE6.md.
+
+Wave 7: modern MCP cache scope private, ttlMs zero. Device smoke requires explicit serial and installs debug APK; only disposable authorized device. Extended verification remains fail closed and uncertified.

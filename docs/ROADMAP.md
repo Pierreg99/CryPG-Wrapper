@@ -1,12 +1,12 @@
 # 100 phases / 100 Phasen
 
-Statuses: WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
+Statuses: WAVE6_VERIFIED = historical scoped tests at b86ffaf, see EVIDENCE-WAVE6.md; whole workflow failed MCP; new regression pending. WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
 
 | ID | Priority | Phase | Status |
 |---|---|---|---|
 | 001 | P0 | Repository baseline | IMPLEMENTED_UNVERIFIED |
-| 002 | P0 | Workspace manifest | WAVE5_VERIFIED |
-| 003 | P0 | Lockfile | WAVE5_VERIFIED |
+| 002 | P0 | Workspace manifest | WAVE6_VERIFIED |
+| 003 | P0 | Lockfile | WAVE6_VERIFIED |
 | 004 | P0 | Ignore generated files | IMPLEMENTED_UNVERIFIED |
 | 005 | P0 | Architecture contract | IMPLEMENTED_UNVERIFIED |
 | 006 | P0 | Security policy document | IMPLEMENTED_UNVERIFIED |
@@ -14,49 +14,49 @@ Statuses: WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAV
 | 008 | P0 | Vector logo and banner | IMPLEMENTED_UNVERIFIED |
 | 009 | P0 | Agent role contracts | IMPLEMENTED_UNVERIFIED |
 | 010 | P0 | CI host matrix | IMPLEMENTED_UNVERIFIED |
-| 011 | P0 | ABI version | WAVE5_VERIFIED |
-| 012 | P0 | Checked integer operation | WAVE5_VERIFIED |
-| 013 | P0 | C result layout | WAVE5_VERIFIED |
-| 014 | P0 | C header | WAVE5_VERIFIED |
-| 015 | P0 | C++ adapter | WAVE5_VERIFIED |
-| 016 | P0 | Python ctypes adapter | WAVE5_VERIFIED |
-| 017 | P0 | Overflow test | WAVE5_VERIFIED |
-| 018 | P0 | Invalid input test | WAVE5_VERIFIED |
-| 019 | P0 | ABI smoke fixtures | WAVE5_VERIFIED |
-| 020 | P0 | Cross-platform ABI verification | OPEN |
-| 021 | P0 | Target inventory | WAVE5_VERIFIED |
-| 022 | P0 | Generator dispatch | WAVE5_VERIFIED |
-| 023 | P0 | Unsupported target rejection | WAVE5_VERIFIED |
-| 024 | P1 | Rust SDK example | WAVE5_VERIFIED |
-| 025 | P1 | C# P/Invoke | IMPLEMENTED_UNVERIFIED |
-| 026 | P1 | Java JNI | WAVE5_VERIFIED |
-| 027 | P1 | Kotlin JNI | IMPLEMENTED_UNVERIFIED |
+| 011 | P0 | ABI version | WAVE6_VERIFIED |
+| 012 | P0 | Checked integer operation | WAVE6_VERIFIED |
+| 013 | P0 | C result layout | WAVE6_VERIFIED |
+| 014 | P0 | C header | WAVE6_VERIFIED |
+| 015 | P0 | C++ adapter | WAVE6_VERIFIED |
+| 016 | P0 | Python ctypes adapter | WAVE6_VERIFIED |
+| 017 | P0 | Overflow test | WAVE6_VERIFIED |
+| 018 | P0 | Invalid input test | WAVE6_VERIFIED |
+| 019 | P0 | ABI smoke fixtures | WAVE6_VERIFIED |
+| 020 | P0 | Cross-platform ABI verification | PARTIAL_UNVERIFIED |
+| 021 | P0 | Target inventory | WAVE6_VERIFIED |
+| 022 | P0 | Generator dispatch | WAVE6_VERIFIED |
+| 023 | P0 | Unsupported target rejection | WAVE6_VERIFIED |
+| 024 | P1 | Rust SDK example | WAVE6_VERIFIED |
+| 025 | P1 | C# P/Invoke | WAVE6_VERIFIED |
+| 026 | P1 | Java JNI | WAVE6_VERIFIED |
+| 027 | P1 | Kotlin JNI | WAVE6_VERIFIED |
 | 028 | P1 | Swift binding | IMPLEMENTED_UNVERIFIED |
-| 029 | P1 | Go cgo | WAVE5_VERIFIED |
-| 030 | P1 | Ruby Fiddle | WAVE5_VERIFIED |
+| 029 | P1 | Go cgo | WAVE6_VERIFIED |
+| 030 | P1 | Ruby Fiddle | WAVE6_VERIFIED |
 | 031 | P1 | Lua FFI | IMPLEMENTED_UNVERIFIED |
 | 032 | P1 | Dart FFI | IMPLEMENTED_UNVERIFIED |
-| 033 | P1 | PHP FFI | WAVE5_VERIFIED |
+| 033 | P1 | PHP FFI | WAVE6_VERIFIED |
 | 034 | P1 | Zig binding | IMPLEMENTED_UNVERIFIED |
-| 035 | P1 | Assembly example | WAVE5_VERIFIED |
+| 035 | P1 | Assembly example | WAVE6_VERIFIED |
 | 036 | P1 | CRYPG binding | OPEN |
-| 037 | P1 | JavaScript Node binding | WAVE5_VERIFIED |
+| 037 | P1 | JavaScript Node binding | WAVE6_VERIFIED |
 | 038 | P1 | TypeScript declarations | IMPLEMENTED_UNVERIFIED |
-| 039 | P1 | WASM build | WAVE5_VERIFIED |
+| 039 | P1 | WASM build | WAVE6_VERIFIED |
 | 040 | P1 | Versioned type schema | IMPLEMENTED_UNVERIFIED |
-| 041 | P0 | Adapter contract | WAVE5_VERIFIED |
-| 042 | P0 | Local Echo | WAVE5_VERIFIED |
-| 043 | P0 | Registry registration | WAVE5_VERIFIED |
-| 044 | P0 | Duplicate protection | WAVE5_VERIFIED |
-| 045 | P0 | Unknown adapter rejection | WAVE5_VERIFIED |
-| 046 | P1 | REST adapter | WAVE5_VERIFIED |
-| 047 | P1 | GraphQL adapter | WAVE5_VERIFIED |
-| 048 | P1 | gRPC adapter | WAVE5_VERIFIED |
-| 049 | P1 | WebSocket adapter | WAVE5_VERIFIED |
+| 041 | P0 | Adapter contract | WAVE6_VERIFIED |
+| 042 | P0 | Local Echo | WAVE6_VERIFIED |
+| 043 | P0 | Registry registration | WAVE6_VERIFIED |
+| 044 | P0 | Duplicate protection | WAVE6_VERIFIED |
+| 045 | P0 | Unknown adapter rejection | WAVE6_VERIFIED |
+| 046 | P1 | REST adapter | WAVE6_VERIFIED |
+| 047 | P1 | GraphQL adapter | WAVE6_VERIFIED |
+| 048 | P1 | gRPC adapter | WAVE6_VERIFIED |
+| 049 | P1 | WebSocket adapter | WAVE6_VERIFIED |
 | 050 | P1 | MCP transport | PARTIAL_UNVERIFIED |
-| 051 | P0 | Policy deny defaults | WAVE5_VERIFIED |
-| 052 | P0 | Unit budget | WAVE5_VERIFIED |
-| 053 | P0 | Input length guard | WAVE5_VERIFIED |
+| 051 | P0 | Policy deny defaults | WAVE6_VERIFIED |
+| 052 | P0 | Unit budget | WAVE6_VERIFIED |
+| 053 | P0 | Input length guard | WAVE6_VERIFIED |
 | 054 | P1 | OpenAI adapter | PARTIAL_UNVERIFIED |
 | 055 | P1 | Anthropic adapter | PARTIAL_UNVERIFIED |
 | 056 | P1 | Gemini adapter | PARTIAL_UNVERIFIED |
@@ -64,21 +64,21 @@ Statuses: WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAV
 | 058 | P1 | Ollama adapter | PARTIAL_UNVERIFIED |
 | 059 | P1 | Provider cost ledger | PARTIAL_UNVERIFIED |
 | 060 | P1 | MCP tool authorization | PARTIAL_UNVERIFIED |
-| 061 | P0 | CLI targets | WAVE5_VERIFIED |
-| 062 | P0 | CLI generate | WAVE5_VERIFIED |
-| 063 | P0 | CLI add | WAVE5_VERIFIED |
-| 064 | P0 | CLI echo | WAVE5_VERIFIED |
-| 065 | P0 | CLI benchmark | WAVE5_VERIFIED |
-| 066 | P0 | CLI integration test | WAVE5_VERIFIED |
-| 067 | P0 | Studio offline UI | WAVE5_VERIFIED |
+| 061 | P0 | CLI targets | WAVE6_VERIFIED |
+| 062 | P0 | CLI generate | WAVE6_VERIFIED |
+| 063 | P0 | CLI add | WAVE6_VERIFIED |
+| 064 | P0 | CLI echo | WAVE6_VERIFIED |
+| 065 | P0 | CLI benchmark | WAVE6_VERIFIED |
+| 066 | P0 | CLI integration test | WAVE6_VERIFIED |
+| 067 | P0 | Studio offline UI | WAVE6_VERIFIED |
 | 068 | P1 | Studio accessibility test | PARTIAL_UNVERIFIED |
-| 069 | P1 | Studio graph editor | WAVE5_VERIFIED |
-| 070 | P1 | Studio runtime bridge | WAVE5_VERIFIED |
+| 069 | P1 | Studio graph editor | WAVE6_VERIFIED |
+| 070 | P1 | Studio runtime bridge | WAVE6_VERIFIED |
 | 071 | P2 | Desktop package | PARTIAL_UNVERIFIED |
 | 072 | P2 | Android JNI test | PARTIAL_UNVERIFIED |
 | 073 | P2 | iOS device test | PARTIAL_UNVERIFIED |
-| 074 | P2 | Browser WASM smoke | WAVE5_VERIFIED |
-| 075 | P2 | SQLite adapter | WAVE5_VERIFIED |
+| 074 | P2 | Browser WASM smoke | WAVE6_VERIFIED |
+| 075 | P2 | SQLite adapter | WAVE6_VERIFIED |
 | 076 | P2 | Postgres adapter | OPEN |
 | 077 | P2 | Vector database adapter | OPEN |
 | 078 | P2 | Game engine binding | OPEN |
@@ -86,11 +86,11 @@ Statuses: WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAV
 | 080 | P2 | GPU adapter | OPEN |
 | 081 | P1 | Library ownership model | PARTIAL_UNVERIFIED |
 | 082 | P1 | Native process isolation | PARTIAL_UNVERIFIED |
-| 083 | P1 | Plugin manifest | WAVE5_VERIFIED |
+| 083 | P1 | Plugin manifest | WAVE6_VERIFIED |
 | 084 | P1 | Signed registry entries | PARTIAL_UNVERIFIED |
 | 085 | P1 | Dependency SBOM | PARTIAL_UNVERIFIED |
 | 086 | P1 | Fuzz tests | PARTIAL_UNVERIFIED |
-| 087 | P1 | ABI compatibility matrix | OPEN |
+| 087 | P1 | ABI compatibility matrix | PARTIAL_UNVERIFIED |
 | 088 | P1 | Benchmark baselines | PARTIAL_UNVERIFIED |
 | 089 | P1 | Telemetry opt-in | OPEN |
 | 090 | P1 | Threat model review | PARTIAL_UNVERIFIED |

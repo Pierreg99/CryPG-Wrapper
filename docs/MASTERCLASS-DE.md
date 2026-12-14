@@ -25,3 +25,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Welle 6: Artefakte und reproduzierbare Prüfungen
 [WAVE6](WAVE6.md): Android-Debug-APK, CI-Archive, Versionssnapshot und SDK-Smoke. Signierte Linux-Runtime und instrumentiertes Fuzzing nur mit manueller, begrenzter CI. Keine Geräte- oder Release-Freigabe.
+
+## Welle 7: Abnahme statt Annahmen
+[WAVE7](WAVE7.md): MCP-Cache-Pflichtfelder, echte APK-Archive, autorisierte ARM64-Geräteprüfung, SDK-Versionssnapshot und Host-ABI-Matrix. Fuzzing und Sandbox laufen nur bei relevanten Änderungen oder manuell.
