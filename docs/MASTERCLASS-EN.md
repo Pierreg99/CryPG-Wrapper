@@ -46,3 +46,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Master Wave 12
 [WAVE12](WAVE12.md): desktop ZIP integrity, native self-tests, optional Tk GUI test, pinned Zig archive, Cargo dependency graph and hardware ABI contract.
+
+## Astra Master Wave 13
+[WAVE13](WAVE13.md): native EGL/GLES readback, pinned Dart SDK verification and unsigned build evidence. Physical acceleration remains unknown.

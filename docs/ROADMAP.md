@@ -1,6 +1,6 @@
 # 100 phases / 100 Phasen
 
-Statuses: WAVE12_BASELINE_VERIFIED = scoped historical evidence at 2f05609 (EVIDENCE-WAVE12.md), not release approval. WAVE11_BASELINE_VERIFIED = scoped historical evidence at d5edb7b (EVIDENCE-WAVE11.md), new regression pending. WAVE10_BASELINE_VERIFIED = scoped historical evidence at f4025ee (EVIDENCE-WAVE10.md), new regression pending. WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVIDENCE-WAVE9.md); only new Swift host acceptance. Earlier sandbox/fuzz acceptance remains at 0c1cb8c; regression pending. WAVE8_BASELINE_VERIFIED = tested historical scope at 0c1cb8c (EVIDENCE-WAVE8.md), new regression pending. WAVE7_VERIFIED = tested historical scope at 0b3b186, see EVIDENCE-WAVE7.md; current regression pending. WAVE6_VERIFIED = historical scoped tests at b86ffaf, see EVIDENCE-WAVE6.md; whole workflow failed MCP; new regression pending. WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
+Statuses: WAVE13_BASELINE_VERIFIED = scoped historical evidence at 7748a50 (EVIDENCE-WAVE13.md), new CI pending. WAVE12_BASELINE_VERIFIED = scoped historical evidence at 2f05609 (EVIDENCE-WAVE12.md), not release approval. WAVE11_BASELINE_VERIFIED = scoped historical evidence at d5edb7b (EVIDENCE-WAVE11.md), new regression pending. WAVE10_BASELINE_VERIFIED = scoped historical evidence at f4025ee (EVIDENCE-WAVE10.md), new regression pending. WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVIDENCE-WAVE9.md); only new Swift host acceptance. Earlier sandbox/fuzz acceptance remains at 0c1cb8c; regression pending. WAVE8_BASELINE_VERIFIED = tested historical scope at 0c1cb8c (EVIDENCE-WAVE8.md), new regression pending. WAVE7_VERIFIED = tested historical scope at 0b3b186, see EVIDENCE-WAVE7.md; current regression pending. WAVE6_VERIFIED = historical scoped tests at b86ffaf, see EVIDENCE-WAVE6.md; whole workflow failed MCP; new regression pending. WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
 
 | ID | Priority | Phase | Status |
 |---|---|---|---|
@@ -37,7 +37,7 @@ Statuses: WAVE12_BASELINE_VERIFIED = scoped historical evidence at 2f05609 (EVID
 | 031 | P1 | Lua FFI | WAVE11_BASELINE_VERIFIED |
 | 032 | P1 | Dart FFI | IMPLEMENTED_UNVERIFIED |
 | 033 | P1 | PHP FFI | WAVE8_BASELINE_VERIFIED |
-| 034 | P1 | Zig binding | IMPLEMENTED_UNVERIFIED |
+| 034 | P1 | Zig binding | WAVE13_BASELINE_VERIFIED |
 | 035 | P1 | Assembly example | WAVE8_BASELINE_VERIFIED |
 | 036 | P1 | CRYPG binding | OPEN |
 | 037 | P1 | JavaScript Node binding | WAVE8_BASELINE_VERIFIED |
@@ -82,7 +82,7 @@ Statuses: WAVE12_BASELINE_VERIFIED = scoped historical evidence at 2f05609 (EVID
 | 076 | P2 | Postgres adapter | WAVE11_BASELINE_VERIFIED |
 | 077 | P2 | Vector database adapter | WAVE10_BASELINE_VERIFIED |
 | 078 | P2 | Game engine binding | WAVE12_BASELINE_VERIFIED |
-| 079 | P2 | Hardware capability contract | PARTIAL_UNVERIFIED |
+| 079 | P2 | Hardware capability contract | WAVE13_BASELINE_VERIFIED |
 | 080 | P2 | GPU adapter | PARTIAL_UNVERIFIED |
 | 081 | P1 | Library ownership model | PARTIAL_UNVERIFIED |
 | 082 | P1 | Native process isolation | PARTIAL_UNVERIFIED |

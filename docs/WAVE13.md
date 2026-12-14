@@ -1,0 +1,6 @@
+# Astra Master Wave 13 / Welle 13
+- Native EGL/GLES2 pbuffer readback on existing Linux development libraries. Explicit BLOCKED for missing dependencies/context; wrong pixels are failure. Software rendering may pass; hardware acceleration UNKNOWN. No vendor/device IDs.
+- Dart 3.10.8 Linux x86_64 fallback pinned to SHA-256 from the official Dart container image build metadata (https://hub.docker.com/layers/library/dart/3.10.8-sdk/images/sha256-29fcb24268c95a2de4dbbeef0ab1eaffcd4cd00fb7da889e728d9c4b727765b3); source https://storage.googleapis.com/dart-archive/channels/stable/release/3.10.8/sdk/dartsdk-linux-x64-release.zip. Bounded download, no global installation, no pub resolution. New test not yet accepted.
+- Release evidence records actual checkout SHA (PR merge checkout may differ from head), run identity and exact file hashes. Unsigned, not SLSA provenance or attestation, no release authorization.
+- Preserve previous desktop native and optional GUI gates, mobile, sandbox and Studio tests. Full system SBOM, device/iOS, GUI, independent review and signed provenance remain open.
+DE: Keine physische GPU- oder Gerätefreigabe ohne Nachweis. Keine Veröffentlichung, kein Merge. Neue CI-Tests ausstehend.

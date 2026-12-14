@@ -1,0 +1,79 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Master Wave 13",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "7748a50965efe298d583a287821132e8dc68c4fc",
+    "pr": 8
+  },
+  "permission": "bounded existing draft branch and CI; no merge or paid calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "actual exact-head Linux/Windows and extended CI evidence",
+      "status": "PASS",
+      "evidence": [
+        "49420495193/152119328863",
+        "49420495193/152119329501",
+        "49420495051/152119319097"
+      ]
+    },
+    {
+      "id": "desktop",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "GUI and remaining macOS native runtime",
+      "status": "BLOCKED",
+      "evidence": [
+        "Tk/Xvfb missing; macOS queued"
+      ]
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "emulator and iOS",
+      "status": "BLOCKED",
+      "evidence": [
+        "KVM/image missing; macOS queued"
+      ]
+    },
+    {
+      "id": "native",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "native EGL readback and Dart native ABI",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "release",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "desktop",
+        "mobile",
+        "native"
+      ],
+      "acceptance": "independent release review",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

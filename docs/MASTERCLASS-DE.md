@@ -46,3 +46,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Master-Welle 12
 [WAVE12](WAVE12.md): Desktop-ZIP-Integrität, native Selbsttests, optionaler Tk-GUI-Test, Zig mit festem Archivhash, Cargo-Abhängigkeitsgraph und Hardware-ABI-Vertrag.
+
+## Astra Master-Welle 13
+[WAVE13](WAVE13.md): nativer EGL/GLES-Readback, Dart-SDK-Prüfung mit festem Hash und unsignierte Build-Nachweise. Hardwarebeschleunigung bleibt unbekannt.
