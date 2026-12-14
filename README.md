@@ -48,3 +48,5 @@ Wave 13: all host CI jobs and iOS XCFramework build passed; Dart FFI passed; nat
 Wave 15 adds bounded disposable iOS simulator execution, strict Ed25519 evidence verification and explicit SBOM coverage. Windows GUI passed at Wave 14; new gates pending.
 
 Wave 16: public CPG program container integration; native Wrapper roundtrip and bounded EGL fallback pending. Wave 15 Linux/Windows passed; macOS queued. No private signing source or production key in public CI.
+
+CPG v2: multi-target program container and three-host native library roundtrip added; public contract pinned, production signing remains external. CI pending.

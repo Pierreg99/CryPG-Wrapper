@@ -58,3 +58,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Astra Master-Welle 16
 [CPG-Programmformat](CPG-INTEGRATION.md) und [WAVE16](WAVE16.md): echte Wrapper-Bibliothek paketieren, Testsignatur, Integrität, Installation und ABI-Abnahme. Produktive Schlüssel bleiben extern.
+
+## CPG-Programmformat
+[CPG-Integration](CPG-INTEGRATION.md): kompiliertes Programm oder Bibliothek als Zielplattform-Variante verpacken, extern autorisiert signieren, prüfen und ohne Auto-Start installieren.
