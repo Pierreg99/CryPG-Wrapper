@@ -37,3 +37,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Master-Welle 9
 [WAVE9](WAVE9.md): Persistente lokale Vektorsuche, parametrisierte PostgreSQL-Schnittstelle, JSON-Projektimport/-export und kombinierte Paket-SBOM. Keine externe Embedding-API oder Gerätefreigabe.
+
+## Master-Welle 10
+[WAVE10](WAVE10.md): lokaler PostgreSQL-Cluster ohne TCP, Vektorkapazität, Game-State-WASM, Hardware-Vertrag und Toolchain-Inventar. Keine Geräte- oder Produktionsfreigabe ohne Nachweise.

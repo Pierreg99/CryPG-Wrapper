@@ -1,6 +1,6 @@
 # 100 phases / 100 Phasen
 
-Statuses: WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVIDENCE-WAVE9.md); only new Swift host acceptance. Earlier sandbox/fuzz acceptance remains at 0c1cb8c; regression pending. WAVE8_BASELINE_VERIFIED = tested historical scope at 0c1cb8c (EVIDENCE-WAVE8.md), new regression pending. WAVE7_VERIFIED = tested historical scope at 0b3b186, see EVIDENCE-WAVE7.md; current regression pending. WAVE6_VERIFIED = historical scoped tests at b86ffaf, see EVIDENCE-WAVE6.md; whole workflow failed MCP; new regression pending. WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
+Statuses: WAVE10_BASELINE_VERIFIED = scoped historical evidence at f4025ee (EVIDENCE-WAVE10.md), new regression pending. WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVIDENCE-WAVE9.md); only new Swift host acceptance. Earlier sandbox/fuzz acceptance remains at 0c1cb8c; regression pending. WAVE8_BASELINE_VERIFIED = tested historical scope at 0c1cb8c (EVIDENCE-WAVE8.md), new regression pending. WAVE7_VERIFIED = tested historical scope at 0b3b186, see EVIDENCE-WAVE7.md; current regression pending. WAVE6_VERIFIED = historical scoped tests at b86ffaf, see EVIDENCE-WAVE6.md; whole workflow failed MCP; new regression pending. WAVE5_VERIFIED = tested historical scope at aedf8be only (EVIDENCE-WAVE5.md), not new commit or production approval. WAVE4_VERIFIED = regression observed on 81b6766 only (EVIDENCE-WAVE4.md); new tests pending. WAVE3_VERIFIED = regression observed on d62b7fb only; see EVIDENCE-WAVE3.md. WAVE2_VERIFIED = tested on previous commit e16157d (EVIDENCE-WAVE2.md), regression pending; BASELINE_VERIFIED = tested on original commit 2fae259 only (see EVIDENCE-WAVE1.md); regression pending. IMPLEMENTED_UNVERIFIED = source exists, acceptance not established; PARTIAL_UNVERIFIED = scoped prototype or fixture only, full phase not complete; OPEN = no claim. Priority is P0 for foundation/security, P1 for integrations and P2 for platform expansion. No phase counts as verified without evidence.
 
 | ID | Priority | Phase | Status |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Statuses: WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVI
 | 035 | P1 | Assembly example | WAVE8_BASELINE_VERIFIED |
 | 036 | P1 | CRYPG binding | OPEN |
 | 037 | P1 | JavaScript Node binding | WAVE8_BASELINE_VERIFIED |
-| 038 | P1 | TypeScript declarations | IMPLEMENTED_UNVERIFIED |
+| 038 | P1 | TypeScript declarations | WAVE10_BASELINE_VERIFIED |
 | 039 | P1 | WASM build | WAVE8_BASELINE_VERIFIED |
 | 040 | P1 | Versioned type schema | IMPLEMENTED_UNVERIFIED |
 | 041 | P0 | Adapter contract | WAVE8_BASELINE_VERIFIED |
@@ -80,9 +80,9 @@ Statuses: WAVE9_BASELINE_VERIFIED = scoped historical evidence from 1e20bc7 (EVI
 | 074 | P2 | Browser WASM smoke | WAVE8_BASELINE_VERIFIED |
 | 075 | P2 | SQLite adapter | WAVE8_BASELINE_VERIFIED |
 | 076 | P2 | Postgres adapter | PARTIAL_UNVERIFIED |
-| 077 | P2 | Vector database adapter | IMPLEMENTED_UNVERIFIED |
-| 078 | P2 | Game engine binding | OPEN |
-| 079 | P2 | Hardware capability contract | OPEN |
+| 077 | P2 | Vector database adapter | WAVE10_BASELINE_VERIFIED |
+| 078 | P2 | Game engine binding | PARTIAL_UNVERIFIED |
+| 079 | P2 | Hardware capability contract | PARTIAL_UNVERIFIED |
 | 080 | P2 | GPU adapter | OPEN |
 | 081 | P1 | Library ownership model | PARTIAL_UNVERIFIED |
 | 082 | P1 | Native process isolation | PARTIAL_UNVERIFIED |

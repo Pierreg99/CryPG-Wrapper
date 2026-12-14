@@ -37,3 +37,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Master Wave 9
 [WAVE9](WAVE9.md): persistent local vector search, parameterized PostgreSQL interface, JSON project import/export and combined package SBOM. No external embedding API or device acceptance.
+
+## Master Wave 10
+[WAVE10](WAVE10.md): private local PostgreSQL cluster, vector capacity, game state WASM, hardware contract and toolchain inventory. No device or production approval without evidence.

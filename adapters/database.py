@@ -40,6 +40,8 @@ class VectorStore:
             self.db.execute("INSERT INTO vectors VALUES (?,?) ON CONFLICT(id) DO UPDATE SET vec=excluded.vec",(ident,payload))
             self.db.commit()
         except BaseException:self.db.rollback();raise
+    def delete(self,ident):
+        return self.db.execute("DELETE FROM vectors WHERE id=?",(key(ident),)).rowcount==1
     def search(self,value,limit=5):
         if type(limit) is not int or not 1<=limit<=20:raise ValueError("limit")
         query=vector(value,self.dimension)

@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {loadWrapper} from "../bindings/javascript/wrapper.mjs";
+import {createGameCounter} from "../bindings/game/adapter.mjs";
+const w=await loadWrapper(await readFile("target/wasm32-unknown-unknown/debug/wrapper_core.wasm"));
+const state=createGameCounter(w,20);
+assert.equal(state.update(22),42);
+assert.equal(state.update(-2),40);
+state.reset(2147483647);
+assert.throws(()=>state.update(1),/overflow/);
+assert.equal(state.value,2147483647);
+assert.throws(()=>state.update(0.5),/int32/);
+console.log("Framework-neutral game state WASM ABI smoke passed");

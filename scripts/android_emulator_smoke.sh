@@ -15,8 +15,12 @@ bash scripts/build_android.sh
 bash scripts/package_android_apk.sh
 export ANDROID_AVD_HOME="$(mktemp -d)"
 export ANDROID_SERIAL=emulator-5556
+if adb devices | grep -q "^emulator-5556[[:space:]]"; then
+  rm -rf "$ANDROID_AVD_HOME"
+  echo "BLOCKED: emulator port already in use"; exit 1
+fi
 cleanup(){
-  adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&1 || true
+  if [[ -n "${pid:-}" ]]; then adb -s "$ANDROID_SERIAL" emu kill >/dev/null 2>&1 || true; fi
   if [[ -n "${pid:-}" ]]; then kill "$pid" >/dev/null 2>&1 || true; wait "$pid" 2>/dev/null || true; fi
   rm -rf "$ANDROID_AVD_HOME"
 }
