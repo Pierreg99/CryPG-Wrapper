@@ -52,3 +52,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Astra Master-Welle 14
 [WAVE14](WAVE14.md): EGL-Runtime ohne Header, explizite Library Ownership, Ed25519-Signaturprüfung und OS-Paketinventar. Keine vertrauenswürdige Release-Signatur ohne extern autorisierten Schlüssel.
+
+## Astra Master-Welle 15
+[WAVE15](WAVE15.md): isolierter iOS-Simulator, strikte Ed25519-Verifikation und SBOM-Abdeckungsbericht. Keine Produktionssignatur oder Gerätefreigabe ohne Nachweis.

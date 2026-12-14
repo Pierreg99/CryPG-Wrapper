@@ -138,6 +138,10 @@ jobs:
           path: target/android-apk/
           if-no-files-found: error
           retention-days: 7
+      - name: Bounded iOS simulator acceptance
+        if: runner.os == 'macOS' && success()
+        timeout-minutes: 7
+        run: python3 scripts/ios_simulator_smoke.py
       - name: Archive iOS framework
         if: runner.os == 'macOS' && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -247,6 +251,7 @@ jobs:
           python3 scripts/combined_sbom.py "${boms[@]}" > target/combined-sbom.cdx.json
           python3 scripts/toolchain_inventory.py > target/toolchain-versions.json
           python3 scripts/os_inventory.py > target/os-packages.cdx.json
+          python3 scripts/sbom_coverage.py target > target/sbom-coverage.json
           python3 -m json.tool target/combined-sbom.cdx.json > /dev/null
       - name: Archive combined package inventory
         if: runner.os == 'Linux' && !cancelled()
@@ -258,6 +263,7 @@ jobs:
             target/ts-tool/package-lock.json
             target/toolchain-versions.json
             target/os-packages.cdx.json
+            target/sbom-coverage.json
             target/luajit-package-hashes.txt
             target/zig-archive-sha256.txt
             target/dart-archive-sha256.txt

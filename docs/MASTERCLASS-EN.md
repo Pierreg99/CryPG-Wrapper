@@ -52,3 +52,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Astra Master Wave 14
 [WAVE14](WAVE14.md): headerless EGL runtime, explicit library ownership, Ed25519 verification and OS package inventory. No trusted release signature without an authorized external key.
+
+## Astra Master Wave 15
+[WAVE15](WAVE15.md): disposable iOS simulator, strict Ed25519 verification and SBOM coverage report. No production signature or device approval without evidence.
