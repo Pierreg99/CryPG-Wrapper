@@ -55,3 +55,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Astra Master-Welle 15
 [WAVE15](WAVE15.md): isolierter iOS-Simulator, strikte Ed25519-Verifikation und SBOM-Abdeckungsbericht. Keine Produktionssignatur oder Gerätefreigabe ohne Nachweis.
+
+## Astra Master-Welle 16
+[CPG-Programmformat](CPG-INTEGRATION.md) und [WAVE16](WAVE16.md): echte Wrapper-Bibliothek paketieren, Testsignatur, Integrität, Installation und ABI-Abnahme. Produktive Schlüssel bleiben extern.

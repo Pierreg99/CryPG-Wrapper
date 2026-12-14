@@ -296,6 +296,18 @@ jobs:
         run: |
           python3 scripts/package_desktop.py target/debug/libwrapper_core.dylib
           python3 scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+      - name: Checkout pinned public CPG tool
+        if: runner.os == 'Linux' && success()
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Pierreg99/CryPGPackages
+          ref: 291bcf3e4f425a2d37b6a209e8698e09df0f08e8
+          path: target/cpg-tool
+          persist-credentials: false
+      - name: CPG compiled Wrapper roundtrip
+        if: runner.os == 'Linux' && success()
+        timeout-minutes: 2
+        run: python3 tests/cpg_wrapper_smoke.py target/cpg-tool/cpg.py
       - name: Native graphics readback Linux
         if: runner.os == 'Linux' && !cancelled()
         run: bash scripts/native_graphics_smoke.sh
@@ -344,5 +356,6 @@ jobs:
           path: |
             target/release-evidence.json
             target/native-graphics.log
+            target/egl-package-hashes.txt
           if-no-files-found: error
           retention-days: 7

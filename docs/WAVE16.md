@@ -1,0 +1,3 @@
+# Astra Master Wave 16 / Welle 16
+Bounded stage: CPG public format integration using pinned draft revision, actual compiled Wrapper library test, optional unprivileged EGL runtime package fallback via existing APT metadata (60 s download; software rendering only, no driver/system installation). All previous desktop, simulator, sandbox and signature gates retained. Independent review, trusted production signing, full SBOM, GUI and physical mobile execution remain open. No new runner matrix or privileges. New tests pending. See CPG-INTEGRATION.md and EVIDENCE-WAVE16.md.
+DE: CPG-Integration mit realer Bibliothek, keine Produktionssignatur, keine private Quellcodeübertragung. Infrastrukturblocker werden nicht als bestanden gewertet.

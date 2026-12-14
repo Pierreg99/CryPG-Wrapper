@@ -1,0 +1,68 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Wave 16 + CPG",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "a688d9294529964cc757bfb4b5555f60ea3e86f1",
+    "pr": 10
+  },
+  "permission": "bounded feature branch and existing CI; no merge, permission escalation or paid provider calls",
+  "privacy": "public repository evidence only; external signer not fetched",
+  "budget": {
+    "max_parallel": 1,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "status": "PASS",
+      "acceptance": "historical Linux/Windows CI",
+      "evidence": [
+        "49423506404/152129750128",
+        "49423506404/152129750465"
+      ]
+    },
+    {
+      "id": "cpg",
+      "status": "NOT_RUN",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "real Wrapper library CPG roundtrip",
+      "evidence": []
+    },
+    {
+      "id": "egl",
+      "status": "NOT_RUN",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "native readback with bounded fallback",
+      "evidence": []
+    },
+    {
+      "id": "mobile",
+      "status": "BLOCKED",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "actual device execution",
+      "evidence": [
+        "macOS queued; Android prerequisites missing"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "BLOCKED",
+      "depends_on": [
+        "cpg",
+        "egl",
+        "mobile"
+      ],
+      "acceptance": "independent review and authorized release",
+      "evidence": []
+    }
+  ],
+  "note": "Logical gates, no background agents. No production signing. Existing matrix retained."
+}

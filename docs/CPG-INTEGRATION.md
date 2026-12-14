@@ -1,0 +1,5 @@
+# Public CPG program format integration / CPG-Integration
+Use [CryPGPackages](https://github.com/Pierreg99/CryPGPackages) public CPG v1 contract at 291bcf3e4f425a2d37b6a209e8698e09df0f08e8 (draft integration pin, not a released spec).
+Wrapper Linux smoke packs its real compiled library, uses ephemeral test-only Ed25519 signature, installs to a new temporary directory and runs existing native ABI matrix on installed library. No private signing source or credentials are fetched by public CI. Production signing is an external operator-controlled step. No production trust or release approval.
+CPG can carry source, native binaries, libraries, APKs and other resources; single target per package. Desktop extraction is not an OS installer or mobile app deployment; native signing, dependency resolution, upgrade/uninstall, CryPG compiler artifacts and physical device testing are separate.
+DE: CPG ist das geplante gemeinsame Programmformat. Der Wrapper nutzt den öffentlichen Paketvertrag, produktive Signierung bleibt getrennt und autorisiert. Keine private Implementierung im öffentlichen Repository.
