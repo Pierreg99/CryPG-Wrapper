@@ -17,10 +17,12 @@ def run_signed_add(value,artifact,signature,key,a,b):
         raise PermissionError("required Linux sandbox unavailable")
     with tempfile.TemporaryDirectory() as d:
         root=pathlib.Path(d)
+        empty=root/"empty"
+        empty.mkdir(mode=0o500)
         binary=root/"plugin"
         binary.write_bytes(artifact);binary.chmod(0o500)
         cmd=[str(prlimit),"--as=268435456","--cpu=2","--fsize=8192","--nofile=64","--core=0","--",str(bwrap),
-             "--unshare-all","--die-with-parent","--new-session","--cap-drop","ALL","--clearenv","--tmpfs","/tmp","--dev","/dev","--proc","/proc","--dir","/usr"]
+             "--unshare-all","--die-with-parent","--new-session","--cap-drop","ALL","--clearenv","--ro-bind",str(empty),"/tmp","--dev","/dev","--proc","/proc","--dir","/usr"]
         for lib in ("/lib","/lib64","/usr/lib","/usr/lib64"):
             if pathlib.Path(lib).is_dir():cmd.extend(["--ro-bind",lib,lib])
         cmd.extend(["--ro-bind",str(binary),"/plugin","--chdir","/tmp","--","/plugin","add",str(a),str(b)])

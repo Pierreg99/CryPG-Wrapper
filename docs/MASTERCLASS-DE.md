@@ -34,3 +34,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Master-Welle 8
 [Plattform- und Lieferkettenabnahme](WAVE8.md): XCFramework-Slices, optionaler x86_64-Emulator, Hash-Lock-Replay, zusätzliche Sprachprüfungen und Tastaturtests. [Federation-Handoff](FEDERATION-WAVE8.json). Keine Gerätefreigabe ohne Logs.
+
+## Master-Welle 9
+[WAVE9](WAVE9.md): Persistente lokale Vektorsuche, parametrisierte PostgreSQL-Schnittstelle, JSON-Projektimport/-export und kombinierte Paket-SBOM. Keine externe Embedding-API oder Gerätefreigabe.

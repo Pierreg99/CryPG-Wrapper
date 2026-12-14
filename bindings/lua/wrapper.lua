@@ -5,7 +5,8 @@ return function(path)
   local lib=ffi.load(path)
   assert(lib.crypg_abi_version()==1,"ABI mismatch")
   return function(a,b)
-    for _,v in ipairs({a,b}) do assert(type(v)=="number" and v%1==0 and v>=-2147483648 and v<=2147483647,"int32 required") end
+    local function valid(v) return type(v)=="number" and v%1==0 and v>=-2147483648 and v<=2147483647 end
+    assert(valid(a) and valid(b),"int32 required")
     local r=tonumber(lib.crypg_add_packed(a,b))
     assert(r<4294967296,"overflow")
     return r>=2147483648 and r-4294967296 or r

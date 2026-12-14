@@ -34,3 +34,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Master Wave 8
 [Platform and supply-chain gates](WAVE8.md): XCFramework slices, optional x86_64 emulator, hash lock replay, language and keyboard tests. [Federation handoff](FEDERATION-WAVE8.json). No device acceptance without logs.
+
+## Master Wave 9
+[WAVE9](WAVE9.md): persistent local vector search, parameterized PostgreSQL interface, JSON project import/export and combined package SBOM. No external embedding API or device acceptance.

@@ -16,3 +16,5 @@ Wave 6: debug APK has no network permission; ephemeral signing key is not archiv
 Wave 7: modern MCP cache scope private, ttlMs zero. Device smoke requires explicit serial and installs debug APK; only disposable authorized device. Extended verification remains fail closed and uncertified.
 
 Wave 7 follow-up: positive signed sandbox roundtrip observed on prior commit; new benign filesystem/network boundary probe pending. Hash lock outputs omit registry URLs; no universal lock or certified sandbox claim. See docs/EVIDENCE-WAVE7.md.
+
+Wave 9: native sandbox /tmp is now an empty read-only mount; no host fallback. Local vector store path and PostgreSQL connection are operator-owned; no external database connection is created. Studio JSON import validates the DAG and never executes it. New security regression pending.

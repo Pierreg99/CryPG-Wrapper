@@ -1,4 +1,5 @@
 import {validateGraph} from "./graph.mjs";
+import {decodeProject,encodeProject} from "./project.mjs";
 const nodes=[],edges=[];let serial=0;
 const el=id=>document.getElementById(id);
 function render(){
@@ -14,6 +15,8 @@ function render(){
 el("graph-add").addEventListener("click",()=>{if(nodes.length>=32)return;nodes.push({id:"n"+(++serial),kind:el("graph-kind").value});render();});
 el("graph-connect").addEventListener("click",()=>{const edge=[el("graph-from").value,el("graph-to").value];try{validateGraph(nodes,[...edges,edge]);edges.push(edge);render();}catch(e){el("graph-result").textContent=e.message;}});
 el("graph-reset").addEventListener("click",()=>{nodes.length=0;edges.length=0;render();});
+el("project-export").addEventListener("click",()=>{el("project-json").value=encodeProject(nodes,edges);el("project-status").textContent="Exported";});
+el("project-import").addEventListener("click",()=>{try{const p=decodeProject(el("project-json").value);nodes.splice(0,nodes.length,...p.nodes);edges.splice(0,edges.length,...p.edges);serial=Math.max(0,...nodes.map(n=>Number(n.id.slice(1))));render();el("project-status").textContent="Imported";}catch(e){el("project-status").textContent=e.message;}});
 render();
 
 function draw(order){
