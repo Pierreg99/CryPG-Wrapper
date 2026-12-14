@@ -31,3 +31,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Wave 7: verified SDK and fuzzing acceptance
 [EVIDENCE-WAVE7](EVIDENCE-WAVE7.md) records observed results. [Follow-up](WAVE7-FOLLOWUP.md): runner-specific hash locks, negative sandbox probe, explicit Android device gate. No full platform or release approval.
+
+## Master Wave 8
+[Platform and supply-chain gates](WAVE8.md): XCFramework slices, optional x86_64 emulator, hash lock replay, language and keyboard tests. [Federation handoff](FEDERATION-WAVE8.json). No device acceptance without logs.

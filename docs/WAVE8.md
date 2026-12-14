@@ -1,0 +1,6 @@
+# Master Wave 8 / Master-Welle 8
+Bounded stage: preserve current PR; iOS headers/module map and slice inspection; ARM64 default plus optional x86_64 debug build; manual disposable emulator gate requiring installed system image and KVM. No system policy changes, no device test claimed. Physical ARM64 device remains separate. GitHub may require registration of new manual workflow on main before dispatch.
+Replay each generated wheel-specific hash lock in fresh venv using hash-verified wheel download and offline install. This is not a committed cross-platform hash lock, full toolchain SBOM or signed provenance.
+Optional installed-compiler smoke gates: LuaJIT, Dart, Zig, TypeScript, Linux Swift. Explicit NOT_RUN if missing; do not infer acceptance from green job. iOS and macOS Swift gate retained. Chromium keyboard focus/Enter, SVG accessible name and live region check; not a full accessibility audit.
+Historical sandbox boundaries passed on 0c1cb8c. Independent review, denial of all syscall classes, aggregate resource policy and release approval remain open. No paid providers, deployments, merges or credential exports.
+DE: Keine Geräte- oder iOS-Abnahme ohne tatsächliche Protokolle; Hash-Lock-Replay und neue Sprachprüfungen müssen im CI bestanden werden.
