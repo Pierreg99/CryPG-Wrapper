@@ -1,0 +1,37 @@
+import functools
+import pathlib
+import threading
+from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+from playwright.sync_api import sync_playwright,expect
+root=pathlib.Path(__file__).resolve().parents[1]
+handler=functools.partial(SimpleHTTPRequestHandler,directory=str(root))
+with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
+    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            page=browser.new_page()
+            errors=[]
+            page.on("pageerror",lambda e:errors.append(str(e)))
+            page.route("**/*",lambda route:route.continue_() if route.request.url.startswith(f"http://127.0.0.1:{server.server_port}/") else route.abort())
+            page.goto(f"http://127.0.0.1:{server.server_port}/studio/")
+            page.get_by_label("Node type").select_option("source")
+            page.get_by_role("button",name="Add node").click()
+            page.get_by_label("Node type").select_option("output")
+            page.get_by_role("button",name="Add node").click()
+            page.get_by_label("From").select_option("n1")
+            page.get_by_label("To").select_option("n2")
+            page.get_by_role("button",name="Connect").click()
+            expect(page.locator("#graph-result")).to_have_text("n1 → n2")
+            expect(page.locator("#graph-canvas svg")).to_be_visible()
+            page.get_by_label("From").select_option("n2")
+            page.get_by_label("To").select_option("n1")
+            page.get_by_role("button",name="Connect").click()
+            expect(page.locator("#graph-result")).to_have_text("Cycle")
+            page.locator("#wasm-file").set_input_files(str(root/"target/wasm32-unknown-unknown/debug/wrapper_core.wasm"))
+            page.get_by_role("button",name="Run local add").click()
+            expect(page.locator("#wasm-result")).to_have_text("42",timeout=8000)
+            assert not errors,errors
+            browser.close()
+    finally:server.shutdown();thread.join(4)
+print("Chromium graph and trusted WASM smoke passed")

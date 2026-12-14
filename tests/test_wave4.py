@@ -32,7 +32,7 @@ class Wave4(unittest.TestCase):
         self.assertEqual(call("tools/list",version="old")["error"]["code"],-32022)
         self.assertEqual(call("tools/call",{"name":"add","arguments":{"a":20,"b":22}})["result"]["content"][0]["text"],"42")
         self.assertIn("error",call("tools/call",{"name":"shell"}))
-        self.assertEqual(call("ping")["result"],{})
+        self.assertEqual(call("ping")["result"]["_meta"]["io.modelcontextprotocol/serverInfo"]["name"],"crypg-wrapper")
     def test_signature(self):
         m={"name":"local_add","version":1,"capability":"local"}
         with tempfile.TemporaryDirectory() as d:
