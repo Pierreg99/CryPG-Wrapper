@@ -1,0 +1,26 @@
+{
+  "title": "Wrapper message contract v1",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "a": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    },
+    "b": {
+      "type": "integer",
+      "minimum": -2147483648,
+      "maximum": 2147483647
+    }
+  },
+  "required": [
+    "id",
+    "a",
+    "b"
+  ],
+  "additionalProperties": false
+}

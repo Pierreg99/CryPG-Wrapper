@@ -1,17 +1,23 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="CryPG Wrapper – Universal Wrapper Engineering Platform" width="100%">
+<img src="assets/banner.svg" alt="CryPG-Wrapper — Universal Wrapper Engineering" width="100%">
 
-**One interface · Multiple languages · Explicit trust boundaries**
+**CRYO ULTRA FUSION · ABI / FFI / SDK / PROTOCOLS / STUDIO**
 
-[Quickstart](#quickstart) · [Studio](studio/index.html) · [Architecture](docs/ARCHITECTURE.md) · [100 phases](docs/ROADMAP.md) · [DE](docs/MASTERCLASS-DE.md) · [EN](docs/MASTERCLASS-EN.md) · [Security](SECURITY.md)
-
+[![Quickstart](assets/cta-start.svg)](#quickstart) [![Wrapper Studio](assets/cta-studio.svg)](studio/index.html) [![100 Phases](assets/cta-roadmap.svg)](docs/ROADMAP.md) [![Security](assets/cta-security.svg)](SECURITY.md) [![Masterclass DE](assets/cta-de.svg)](docs/MASTERCLASS-DE.md) [![Masterclass EN](assets/cta-en.svg)](docs/MASTERCLASS-EN.md)
+ 
 [![Wrapper CI](https://github.com/Pierreg99/CryPG-Wrapper/actions/workflows/ci.yml/badge.svg)](https://github.com/Pierreg99/CryPG-Wrapper/actions/workflows/ci.yml)
 
 </div>
 
-## Status / Stand
-Wave 2 prototype: ABI v1 plus scalar packed export, 17 primary-source generator targets, local CLI, policy and registry, offline Studio, local REST/MCP contracts and deterministic provider fixtures. CRYPG remains blocked. [Binding matrix](docs/BINDINGS.md) · [Baseline evidence](docs/EVIDENCE-WAVE1.md) · [Threat model](docs/THREAT-MODEL.md). Live providers, production transports and device packaging are not implemented. New CI results must be checked on the actual PR.
+## Engineering cockpit / Entwicklungszentrale
+| Core | Integration | Assurance |
+|---|---|---|
+| Rust ABI v1, 17 generator targets | REST loopback, MCP legacy + modern subset | Historical CI evidence |
+| CLI, native bindings, WASM | Provider request contracts, explicit approval | Ed25519 verification, HMAC |
+| Studio DAG planner | GraphQL/gRPC/WS schemas and handlers | Cargo SBOM, seeded tests, benchmark |
+
+**Status:** prototype, no release approval. See [Wave 4](docs/WAVE4.md), [binding matrix](docs/BINDINGS.md), [architecture](docs/ARCHITECTURE.md), [Wave 3 evidence](docs/EVIDENCE-WAVE3.md), [100-phase status](docs/ROADMAP.md). All new regression gates pending at commit.
 
 ## Quickstart
 ```sh
@@ -19,16 +25,18 @@ cargo test --workspace --locked
 cargo build --workspace --locked
 cargo run -p wrapper-cli -- add 20 22
 cargo run -p wrapper-cli -- targets
-cargo run -p wrapper-cli -- generate c
-cargo run -p wrapper-cli -- benchmark
+python3 -m unittest discover -s tests -p 'test_*.py'
+python3 scripts/sbom.py
+python3 scripts/benchmark.py target/debug/crypg-wrap
 ```
-Open `studio/index.html` locally for the offline UI. The UI displays commands, never executes them.
+Serve Studio locally: `python3 -m http.server 8000 --bind 127.0.0.1`, then open `/studio/`. Graph planning does not execute pipelines. WASM preview accepts only trusted local builds.
 
-## Engineering map
-Core • Native FFI • Language bindings • API • AI • MCP • CLI • Database • Desktop • Mobile • Web/WASM • Gaming • Hardware • Libraries • Generator • Studio • Registry • Security • Benchmark • Masterclass/DevOps.
+## 20 engineering domains
+Core · Native FFI · Language bindings · API · AI · MCP · CLI · Database · Desktop · Mobile · Web/WASM · Gaming · Hardware · Libraries · Generator · Studio · Registry · Security · Benchmark · Masterclass/DevOps.
 
 ## Deutsch
-Rust-Kern mit geprüfter Addition, ABI v1, 17 Generatorzielen mit unterschiedlichem Teststand, CLI und lokalem Studio-Prototyp. Netzwerk und kostenpflichtige Aufrufe sind standardmäßig gesperrt. Die übrigen Integrationen sind Roadmap-Ziele, keine implementierten Funktionen.
-
-## Contributing
-Read [agent profiles](AGENTS.md), [security](SECURITY.md), and the [roadmap](docs/ROADMAP.md). Use feature branches and verified PRs. No automatic release or merge. License selection pending owner decision.
+Rust-Kern, 17 Generatorziele, lokale API, MCP-Subset, Studio und Sicherheitsmodule. Keine produktive Gesamtfreigabe. Live-Provider nur mit expliziter Freigabe, Schätzbudget und vertrauenswürdigem Operator. Mobile Geräteabnahmen, vollständige Protokollkonformität und weitere Integrationen bleiben offen.
+ 
+## Evidence & contribution
+[CI](https://github.com/Pierreg99/CryPG-Wrapper/actions) · [PRs](https://github.com/Pierreg99/CryPG-Wrapper/pulls) · [Agents](AGENTS.md) · [Threat model](docs/THREAT-MODEL.md)
+No auto-merge, paid calls or release without explicit authorization. License selection pending.

@@ -13,3 +13,9 @@ Further lessons are planned in the roadmap.
 - Local contracts: `python3 -m unittest discover -s tests -p test_adapters.py`.
 - MCP subset: `python3 -m adapters.mcp_stdio`; no external providers.
 - WASM: `rustup target add wasm32-unknown-unknown`, `cargo build -p wrapper-core --target wasm32-unknown-unknown`, `node tests/wasm_smoke.mjs`.
+
+## Wave 3: security and platforms
+Loopback HTTP authentication, single-use provider approval, HMAC manifests, desktop ZIP and mobile build scripts: see [WAVE3](WAVE3.md). Tests use fake transport only.
+
+## Wave 4: supply chain and protocols
+Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo build, run `python3 -m unittest discover -s tests -p test_wave4.py`. Generate Cargo inventory with `python3 scripts/sbom.py` and benchmark with `python3 scripts/benchmark.py target/debug/crypg-wrap`. Live calls require explicit approval. [Details](WAVE4.md).

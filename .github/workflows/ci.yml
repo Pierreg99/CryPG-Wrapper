@@ -66,3 +66,18 @@ jobs:
           rustup target add wasm32-unknown-unknown --toolchain stable
           cargo +stable build --locked -p wrapper-core --target wasm32-unknown-unknown
           node tests/wasm_smoke.mjs
+      - name: Wave 3 authorization and local HTTP
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m unittest discover -s tests -p test_wave3.py
+          python3 scripts/package_desktop.py target/debug/libwrapper_core.so
+          python3 -m zipfile -t target/crypg-desktop.zip
+          bash -n scripts/build_android.sh scripts/build_ios.sh
+      - name: Wave 4 contracts and supply chain
+        if: runner.os == 'Linux'
+        run: |
+          python3 -m unittest discover -s tests -p test_wave4.py
+          node tests/graph.test.mjs
+          python3 scripts/sbom.py > target/sbom.cdx.json
+          python3 -m json.tool target/sbom.cdx.json > /dev/null
+          python3 scripts/benchmark.py target/debug/crypg-wrap
