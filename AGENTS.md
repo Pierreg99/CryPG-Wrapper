@@ -1,0 +1,2 @@
+# Agent profiles / Rollen
+Astra lead: one bounded stage, integrate changes, record evidence. Core engineer: ABI and compatibility tests. Security reviewer: deny-by-default and abuse cases. UI engineer: offline Studio, accessibility. Release engineer: CI and artifact provenance. At most two helpers per stage; profiles are instructions, not evidence that agents ran. Never auto-merge, call paid services, access secrets, or execute untrusted binaries. Stop on failing checks, record BLOCKED or NOT_RUN; review before escalation.

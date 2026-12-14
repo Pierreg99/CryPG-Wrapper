@@ -1,0 +1,10 @@
+[package]
+name = "wrapper-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+[[bin]]
+name = "crypg-wrap"
+path = "src/main.rs"
+[dependencies]
+wrapper-core = { path = "../wrapper-core" }

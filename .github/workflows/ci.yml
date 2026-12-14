@@ -1,0 +1,33 @@
+name: Wrapper CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: wrapper-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rust:
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable test --workspace --locked
+      - run: cargo +stable build --workspace --locked
+      - run: cargo +stable run --locked -p wrapper-cli -- benchmark
+      - if: runner.os == 'Linux'
+        run: |
+          cc -Iinclude tests/native_smoke.c -Ltarget/debug -lwrapper_core -Wl,-rpath,"$PWD/target/debug" -o /tmp/crypg-c
+          /tmp/crypg-c
+          c++ -Iinclude -Ibindings/cpp tests/native_smoke.cpp -Ltarget/debug -lwrapper_core -Wl,-rpath,"$PWD/target/debug" -o /tmp/crypg-cpp
+          /tmp/crypg-cpp
+          python3 tests/python_smoke.py
+          python3 scripts/check_roadmap.py
