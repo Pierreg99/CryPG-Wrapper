@@ -28,3 +28,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Welle 7: Abnahme statt Annahmen
 [WAVE7](WAVE7.md): MCP-Cache-Pflichtfelder, echte APK-Archive, autorisierte ARM64-Geräteprüfung, SDK-Versionssnapshot und Host-ABI-Matrix. Fuzzing und Sandbox laufen nur bei relevanten Änderungen oder manuell.
+
+## Welle 7: bestätigte SDK- und Fuzzing-Abnahme
+[EVIDENCE-WAVE7](EVIDENCE-WAVE7.md) dokumentiert echte Ergebnisse. [Nachprüfung](WAVE7-FOLLOWUP.md): Hash-Lock je Runner, Sandbox-Negativtest und expliziter Android-Gerätetest. Keine vollständige Plattform- oder Release-Freigabe.

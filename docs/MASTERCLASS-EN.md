@@ -28,3 +28,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Wave 7: evidence over assumptions
 [WAVE7](WAVE7.md): MCP cache metadata, actual APK archives, authorized ARM64 device smoke, SDK version snapshot and host ABI matrix. Extended fuzz/sandbox gates run only on relevant changes or manual dispatch.
+
+## Wave 7: verified SDK and fuzzing acceptance
+[EVIDENCE-WAVE7](EVIDENCE-WAVE7.md) records observed results. [Follow-up](WAVE7-FOLLOWUP.md): runner-specific hash locks, negative sandbox probe, explicit Android device gate. No full platform or release approval.

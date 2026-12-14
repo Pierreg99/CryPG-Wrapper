@@ -7,6 +7,8 @@ on:
       - 'fuzz/**'
       - 'adapters/native_sandbox.py'
       - 'tests/sandbox_smoke.py'
+      - 'tests/sandbox_boundaries.py'
+      - 'tests/sandbox_boundary.c'
       - 'crates/wrapper-core/**'
 permissions:
   contents: read
@@ -25,18 +27,21 @@ jobs:
         run: |
           if ! test -x /usr/bin/bwrap; then echo 'BLOCKED: bubblewrap missing'; exit 1; fi
           PYTHONPATH=. python3 tests/sandbox_smoke.py
+          PYTHONPATH=. python3 tests/sandbox_boundaries.py
       - name: Coverage-guided Rust fuzzing
         if: ${{ !cancelled() }}
         run: |
           rustup toolchain install nightly --profile minimal
           cargo +stable install cargo-fuzz --version 0.13.1 --locked
           set -o pipefail
-          cargo +nightly fuzz run packed_abi -- -max_total_time=20 -max_len=64 2>&1 | tee /tmp/crypg-fuzz.log
+          cargo +nightly fuzz run packed_abi -- -max_total_time=20 -max_len=64 -rss_limit_mb=512 2>&1 | tee /tmp/crypg-fuzz.log
       - name: Archive fuzz execution log
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: crypg-fuzz-log
-          path: /tmp/crypg-fuzz.log
+          path: |
+            /tmp/crypg-fuzz.log
+            fuzz/Cargo.lock
           if-no-files-found: error
           retention-days: 7

@@ -85,8 +85,10 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           python3 -m unittest discover -s tests -p test_wave5_security.py
+          python3 -m unittest discover -s tests -p test_wave7_supply.py
           python3 -m venv target/integration-venv
-          target/integration-venv/bin/python -m pip install --disable-pip-version-check -r requirements-integration.lock.txt
+          target/integration-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/integration-install-report.json -r requirements-integration.lock.txt
+          python3 scripts/hash_lock_from_report.py target/integration-install-report.json requirements-integration.lock.txt > target/integration-hashed.lock.txt
           target/integration-venv/bin/python -m pip check
           target/integration-venv/bin/python -m pip freeze > target/python-resolved.txt
           target/integration-venv/bin/python -m unittest discover -s tests -p integration_network.py
@@ -143,13 +145,15 @@ jobs:
             target/sbom.cdx.json
             target/python-sbom.cdx.json
             target/python-resolved.txt
+            target/integration-hashed.lock.txt
           if-no-files-found: error
           retention-days: 7
       - name: Official MCP SDK stdio smoke
         if: runner.os == 'Linux' && !cancelled()
         run: |
           python3 -m venv target/mcp-venv
-          target/mcp-venv/bin/python -m pip install --disable-pip-version-check -r requirements-mcp-sdk.lock.txt
+          target/mcp-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/mcp-install-report.json -r requirements-mcp-sdk.lock.txt
+          python3 scripts/hash_lock_from_report.py target/mcp-install-report.json requirements-mcp-sdk.lock.txt > target/mcp-hashed.lock.txt
           target/mcp-venv/bin/python -m pip check
           target/mcp-venv/bin/python -m pip freeze > target/mcp-resolved.txt
           target/mcp-venv/bin/python scripts/integration_sbom.py > target/mcp-sbom.cdx.json
@@ -181,6 +185,7 @@ jobs:
           path: |
             target/mcp-resolved.txt
             target/mcp-sbom.cdx.json
+            target/mcp-hashed.lock.txt
           if-no-files-found: error
           retention-days: 7
       - name: Host ABI matrix Linux
