@@ -22,3 +22,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Wave 5: real loopback transports
 [WAVE5](WAVE5.md): GraphQL, gRPC, WebSocket, browser smoke and NDK/Xcode builds. Distinguish build evidence from device acceptance.
+
+## Wave 6: artifacts and reproducible gates
+[WAVE6](WAVE6.md): Android debug APK, CI archives, resolved version snapshot and SDK smoke. Signed Linux runtime and coverage-guided fuzzing have a bounded manual gate. No device or release approval.

@@ -1,0 +1,2 @@
+# Separate interoperability environment; transitive lock pending.
+mcp==2.3.0

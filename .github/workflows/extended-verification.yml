@@ -1,0 +1,26 @@
+name: Extended verification (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wrapper-extended-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  bounded:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo +stable build --locked --workspace
+      - name: Signed Linux sandbox smoke
+        run: |
+          test -x /usr/bin/bwrap
+          PYTHONPATH=. python3 tests/sandbox_smoke.py
+      - name: Coverage-guided Rust fuzzing
+        if: ${{ !cancelled() }}
+        run: |
+          rustup toolchain install nightly --profile minimal
+          cargo +stable install cargo-fuzz --version 0.13.1 --locked
+          cargo +nightly fuzz run packed_abi -- -max_total_time=20 -max_len=64

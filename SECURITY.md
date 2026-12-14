@@ -10,3 +10,5 @@ Wave 3: HTTP binds loopback and requires bearer token. OpenAI live mode is off b
 Wave 4: Ed25519 verification uses a trusted OpenSSL executable and operator-pinned public key. The subprocess adapter is a boundary only, not OS-level isolation. Provider estimates are not enforced billing limits; no live calls in CI. See docs/WAVE4.md.
 
 Wave 5: GraphQL/gRPC/WebSocket loopback only, bearer authorization, bounded request sizes. No public deployment. No automatic provider execution. Integration dependencies and browser are test-only; full sandbox and independent audit remain open.
+
+Wave 6: debug APK has no network permission; ephemeral signing key is not archived. Native sandbox fails closed if required tooling or signature is missing. No full isolation certification; positive execution gate manual. See docs/WAVE6.md.

@@ -22,3 +22,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Welle 5: echte lokale Transporte
 [WAVE5](WAVE5.md): GraphQL, gRPC und WebSocket auf Loopback, Browser-Smoke und NDK/Xcode-Builds. CI-Ergebnisse getrennt von Geräteabnahmen bewerten.
+
+## Welle 6: Artefakte und reproduzierbare Prüfungen
+[WAVE6](WAVE6.md): Android-Debug-APK, CI-Archive, Versionssnapshot und SDK-Smoke. Signierte Linux-Runtime und instrumentiertes Fuzzing nur mit manueller, begrenzter CI. Keine Geräte- oder Release-Freigabe.
