@@ -4,3 +4,5 @@ Report vulnerabilities privately through GitHub if enabled; do not post secrets.
 DE: Keine fremden Bibliotheken laden. Keine Produktionsfreigabe ohne Prozessisolation, unabhängige Prüfung und Plattformtests.
 
 Wave 2: local MCP tool allowlist, strict JSON parsing, local manifest and provider fixtures are not a process sandbox. No live provider calls. See docs/THREAT-MODEL.md.
+
+Wave 3: HTTP binds loopback and requires bearer token. OpenAI live mode is off by default; approval is request-specific and in-memory estimate only, not a financial guarantee. No credential persistence. HMAC shared-secret manifests are not public-key signatures. See docs/WAVE3.md.

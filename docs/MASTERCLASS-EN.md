@@ -13,3 +13,6 @@ Further lessons are planned in the roadmap.
 - Local contracts: `python3 -m unittest discover -s tests -p test_adapters.py`.
 - MCP subset: `python3 -m adapters.mcp_stdio`; no external providers.
 - WASM: `rustup target add wasm32-unknown-unknown`, `cargo build -p wrapper-core --target wasm32-unknown-unknown`, `node tests/wasm_smoke.mjs`.
+
+## Wave 3: security and platforms
+Loopback HTTP authentication, single-use provider approval, HMAC manifests, desktop ZIP and mobile build scripts: see [WAVE3](WAVE3.md). Tests use fake transport only.

@@ -64,9 +64,9 @@ class McpSession:
         if method=="initialize" and self.state=="new":
             if params.get("protocolVersion")!="2025-03-26": return self.error(ident,-32602)
             self.state="initializing"
-            return self.result(ident,{"protocolVersion":"2025-03-26","capabilities":{"tools":{}},"serverInfo":{"name":"crypg-local","version":"0.1.0"}})
-        if self.state!="ready": return self.error(ident,-32000)
+            return self.result(ident,{"protocolVersion":"2025-03-26","capabilities":{"tools":{"listChanged":False}},"serverInfo":{"name":"crypg-local","version":"0.1.0"}})
         if method=="ping": return self.result(ident,{})
+        if self.state!="ready": return self.error(ident,-32000)
         if method=="tools/list": return self.result(ident,{"tools":[{"name":"add","description":"Checked int32 addition","inputSchema":{"type":"object","properties":{"a":{"type":"integer"},"b":{"type":"integer"}},"required":["a","b"],"additionalProperties":False}}]})
         if method=="tools/call":
             if params.get("name")!="add": return self.error(ident,-32602)

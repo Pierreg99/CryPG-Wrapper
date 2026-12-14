@@ -1,0 +1,4 @@
+# Wave 2 evidence — historical commit only
+PR #2 head e16157d7dbf6feb1e9c040ff5e0a6df161ae4dac; [run 49401976575](https://github.com/Pierreg99/CryPG-Wrapper/actions/runs/49401976575).
+Ubuntu job 152053964042: six Rust core tests and one CLI test passed; native C/C++/Python smoke, Java JNI, Assembly, Go cgo, Ruby and PHP smoke, SDK example, five local adapter tests, WASM build and Node smoke passed. Roadmap IDs validated. Windows job 152053963475 passed. macOS queued at inspection. No browser, Android, iOS, Swift, Kotlin, C#, LuaJIT, Dart, Zig or TypeScript runtime acceptance. Ruby/PHP smoke positive only. No live provider calls.
+WAVE2_VERIFIED refers solely to the previous head, not this new commit. Phase 046 remains partial despite tested local handler; 050/060 remain partial despite tested legacy MCP subset. Phase 039 is a WASM build, not browser acceptance (074).

@@ -13,3 +13,6 @@ Weitere Lektionen: siehe Roadmap; keine Behauptung vollständiger Plattformunter
 - Lokale Adapter: `python3 -m unittest discover -s tests -p test_adapters.py`.
 - MCP-Subset: `python3 -m adapters.mcp_stdio`; keine externen Provider.
 - WASM: `rustup target add wasm32-unknown-unknown`, `cargo build -p wrapper-core --target wasm32-unknown-unknown`, `node tests/wasm_smoke.mjs`.
+
+## Welle 3: Sicherheit und Plattformen
+Lokale HTTP-Authentifizierung, einmalige Provider-Freigabe, HMAC-Manifeste, Desktop-ZIP und mobile Build-Skripte: siehe [WAVE3](WAVE3.md). Tests verwenden ausschließlich Fake-Transport.

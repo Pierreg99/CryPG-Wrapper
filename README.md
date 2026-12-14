@@ -11,7 +11,7 @@
 </div>
 
 ## Status / Stand
-Wave 2 prototype: ABI v1 plus scalar packed export, 17 primary-source generator targets, local CLI, policy and registry, offline Studio, local REST/MCP contracts and deterministic provider fixtures. CRYPG remains blocked. [Binding matrix](docs/BINDINGS.md) · [Baseline evidence](docs/EVIDENCE-WAVE1.md) · [Threat model](docs/THREAT-MODEL.md). Live providers, production transports and device packaging are not implemented. New CI results must be checked on the actual PR.
+Wave 3 prototype: ABI v1 plus scalar packed export, 17 primary-source generator targets, local CLI, policy and registry, offline Studio, local REST/MCP contracts and deterministic provider fixtures. CRYPG remains blocked. [Binding matrix](docs/BINDINGS.md) · [Baseline evidence](docs/EVIDENCE-WAVE1.md) · [Threat model](docs/THREAT-MODEL.md). New: authenticated loopback HTTP, explicit OpenAI request approval gate (live tests NOT_RUN), HMAC manifest authentication, local desktop ZIP and Android/iOS build scripts. Other live providers, public deployment and device acceptance remain open. [Wave 3 guide](docs/WAVE3.md) · [Wave 2 evidence](docs/EVIDENCE-WAVE2.md). New CI results must be checked on the actual PR.
 
 ## Quickstart
 ```sh
@@ -22,7 +22,7 @@ cargo run -p wrapper-cli -- targets
 cargo run -p wrapper-cli -- generate c
 cargo run -p wrapper-cli -- benchmark
 ```
-Open `studio/index.html` locally for the offline UI. The UI displays commands, never executes them.
+Open `studio/index.html` locally for the offline UI. The UI displays commands; its trusted WASM preview runs locally via a worker when served on loopback.
 
 ## Engineering map
 Core • Native FFI • Language bindings • API • AI • MCP • CLI • Database • Desktop • Mobile • Web/WASM • Gaming • Hardware • Libraries • Generator • Studio • Registry • Security • Benchmark • Masterclass/DevOps.
