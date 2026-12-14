@@ -19,3 +19,6 @@ Lokale HTTP-Authentifizierung, einmalige Provider-Freigabe, HMAC-Manifeste, Desk
 
 ## Welle 4: Lieferkette und Protokolle
 Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Teste mit `python3 -m unittest discover -s tests -p test_wave4.py` nach dem Cargo-Build. Erzeuge eine Cargo-Inventarliste mit `python3 scripts/sbom.py` und einen lokalen Benchmark mit `python3 scripts/benchmark.py target/debug/crypg-wrap`. Keine Live-Freigabe ohne Kostenentscheidung. [Details](WAVE4.md).
+
+## Welle 5: echte lokale Transporte
+[WAVE5](WAVE5.md): GraphQL, gRPC und WebSocket auf Loopback, Browser-Smoke und NDK/Xcode-Builds. CI-Ergebnisse getrennt von Geräteabnahmen bewerten.
