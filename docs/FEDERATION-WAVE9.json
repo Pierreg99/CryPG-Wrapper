@@ -1,0 +1,64 @@
+{
+  "schema": "federation-2.0",
+  "mission": "CryPG-Wrapper Wave 9",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "fc3d40275b7b3bcd50fc6497a769d0f9d5439b7e",
+    "pr": 6
+  },
+  "permission": "bounded feature branch changes; no merge or paid calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "actual CI evidence",
+      "status": "PASS",
+      "evidence": [
+        "49417774444"
+      ]
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "actual emulator and iOS run",
+      "status": "BLOCKED",
+      "evidence": [
+        "macOS queued; no dispatch tool"
+      ]
+    },
+    {
+      "id": "supply",
+      "owner": "MCP-VSKILLS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "combined package inventory and TS smoke",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "review",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "mobile",
+        "supply"
+      ],
+      "acceptance": "independent release review",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured."
+}

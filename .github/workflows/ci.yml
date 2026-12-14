@@ -78,6 +78,8 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_wave4.py
           node tests/graph.test.mjs
+          node tests/project.test.mjs
+          python3 -m unittest discover -s tests -p test_wave9.py
           python3 scripts/sbom.py > target/sbom.cdx.json
           python3 -m json.tool target/sbom.cdx.json > /dev/null
           python3 scripts/benchmark.py target/debug/crypg-wrap
@@ -206,7 +208,10 @@ jobs:
           if command -v luajit >/dev/null; then luajit tests/lua_smoke.lua "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: LuaJIT missing'; fi
           if command -v dart >/dev/null; then dart tests/dart_smoke.dart "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: Dart missing'; fi
           if command -v zig >/dev/null; then zig test -lc -Ltarget/debug -lwrapper_core --dep wrapper -Mroot=tests/zig_smoke.zig -Mwrapper=bindings/zig/wrapper.zig; else echo 'NOT_RUN: Zig missing'; fi
-          if command -v tsc >/dev/null; then tsc --strict --noEmit --target es2022 --module nodenext tests/typescript_smoke.mts && echo 'TypeScript declaration smoke passed'; else echo 'NOT_RUN: TypeScript missing'; fi
+          mkdir -p target/ts-tool
+          npm install --prefix target/ts-tool --save-exact --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          node target/ts-tool/node_modules/typescript/bin/tsc --strict --noEmit --target es2022 --module nodenext tests/typescript_smoke.mts
+          echo 'TypeScript declaration smoke passed'
       - name: Swift host ABI on installed Linux compiler
         if: runner.os == 'Linux' && !cancelled()
         run: |
@@ -216,3 +221,18 @@ jobs:
       - name: Mobile shell validation
         if: runner.os == 'Linux' && !cancelled()
         run: bash -n scripts/build_android.sh scripts/package_android_apk.sh scripts/android_device_smoke.sh scripts/android_emulator_smoke.sh scripts/build_ios.sh
+      - name: Combined package SBOM
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          python3 scripts/combined_sbom.py target/sbom.cdx.json target/python-sbom.cdx.json target/mcp-sbom.cdx.json > target/combined-sbom.cdx.json
+          python3 -m json.tool target/combined-sbom.cdx.json > /dev/null
+      - name: Archive combined package inventory
+        if: runner.os == 'Linux' && !cancelled()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-combined-package-inventory
+          path: |
+            target/combined-sbom.cdx.json
+            target/ts-tool/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
