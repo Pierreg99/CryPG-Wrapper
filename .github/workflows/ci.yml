@@ -80,6 +80,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_wave4.py
           node tests/graph.test.mjs
           node tests/project.test.mjs
+          node tests/gpu.test.mjs
           python3 -m unittest discover -s tests -p test_wave9.py
           python3 -m unittest discover -s tests -p test_wave10.py
           python3 scripts/sbom.py > target/sbom.cdx.json
@@ -110,6 +111,7 @@ jobs:
         run: |
           bash scripts/package_android_apk.sh
           python3 scripts/artifact_manifest.py target/android-apk/crypg-debug.apk target/android-jni/arm64-v8a/libwrapper_core.so target/android-jni/arm64-v8a/libcrypg_jni.so > target/android-apk/build-manifest.json
+          python3 scripts/verify_android_archive.py target/android-apk
       - name: iOS static XCFramework build
         if: runner.os == 'macOS' && !cancelled()
         run: |
@@ -211,9 +213,10 @@ jobs:
           if command -v dart >/dev/null; then dart tests/dart_smoke.dart "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: Dart missing'; fi
           if command -v zig >/dev/null; then zig test -lc -Ltarget/debug -lwrapper_core --dep wrapper -Mroot=tests/zig_smoke.zig -Mwrapper=bindings/zig/wrapper.zig; else echo 'NOT_RUN: Zig missing'; fi
           mkdir -p target/ts-tool
-          npm install --prefix target/ts-tool --save-exact --ignore-scripts --no-audit --no-fund typescript@5.9.3
+          npm install --prefix target/ts-tool --save-exact --ignore-scripts --no-audit --no-fund typescript@5.9.3 three@0.180.0
           node target/ts-tool/node_modules/typescript/bin/tsc --strict --noEmit --target es2022 --module nodenext tests/typescript_smoke.mts
           echo 'TypeScript declaration smoke passed'
+          node tests/three.test.mjs
       - name: Swift host ABI on installed Linux compiler
         if: runner.os == 'Linux' && !cancelled()
         run: |

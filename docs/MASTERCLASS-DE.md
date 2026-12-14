@@ -40,3 +40,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Master-Welle 10
 [WAVE10](WAVE10.md): lokaler PostgreSQL-Cluster ohne TCP, Vektorkapazität, Game-State-WASM, Hardware-Vertrag und Toolchain-Inventar. Keine Geräte- oder Produktionsfreigabe ohne Nachweise.
+
+## Master-Welle 11
+[WAVE11](WAVE11.md): Three.js-Szenengraph, lokaler WebGL2-Readback, CPU-Referenz-Fallback, APK-Integrität und Sandbox-Schreibschutz. Keine Hardware- oder Gerätefreigabe ohne Nachweis.

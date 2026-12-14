@@ -1,5 +1,6 @@
 /* Benign CI probe: verify host marker is hidden and no host loopback access. */
 #include <stdio.h>
+#include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <sys/socket.h>
@@ -19,6 +20,8 @@ int main(int argc,char **argv) {
         close(fd);
         if(connected==0) return 3;
     }
+    int probe=open("/tmp/crypg-write-probe",O_WRONLY|O_CREAT|O_EXCL,0600);
+    if(probe>=0){close(probe);unlink("/tmp/crypg-write-probe");return 4;}
     puts("42");
     return 0;
 }
