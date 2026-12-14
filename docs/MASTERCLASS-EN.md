@@ -43,3 +43,6 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Master Wave 11
 [WAVE11](WAVE11.md): Three.js scene graph, local WebGL2 readback, CPU reference fallback, APK integrity and sandbox write boundary. No hardware/device acceptance without evidence.
+
+## Master Wave 12
+[WAVE12](WAVE12.md): desktop ZIP integrity, native self-tests, optional Tk GUI test, pinned Zig archive, Cargo dependency graph and hardware ABI contract.

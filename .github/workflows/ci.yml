@@ -83,6 +83,7 @@ jobs:
           node tests/gpu.test.mjs
           python3 -m unittest discover -s tests -p test_wave9.py
           python3 -m unittest discover -s tests -p test_wave10.py
+          python3 -m unittest discover -s tests -p test_wave12.py
           python3 scripts/sbom.py > target/sbom.cdx.json
           python3 -m json.tool target/sbom.cdx.json > /dev/null
           python3 scripts/benchmark.py target/debug/crypg-wrap
@@ -211,7 +212,7 @@ jobs:
           export LD_LIBRARY_PATH="$PWD/target/debug${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
           bash scripts/luajit_local_smoke.sh
           if command -v dart >/dev/null; then dart tests/dart_smoke.dart "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: Dart missing'; fi
-          if command -v zig >/dev/null; then zig test -lc -Ltarget/debug -lwrapper_core --dep wrapper -Mroot=tests/zig_smoke.zig -Mwrapper=bindings/zig/wrapper.zig; else echo 'NOT_RUN: Zig missing'; fi
+          bash scripts/zig_local_smoke.sh
           mkdir -p target/ts-tool
           npm install --prefix target/ts-tool --save-exact --ignore-scripts --no-audit --no-fund typescript@5.9.3 three@0.180.0
           node target/ts-tool/node_modules/typescript/bin/tsc --strict --noEmit --target es2022 --module nodenext tests/typescript_smoke.mts
@@ -248,8 +249,34 @@ jobs:
             target/ts-tool/package-lock.json
             target/toolchain-versions.json
             target/luajit-package-hashes.txt
+            target/zig-archive-sha256.txt
             target/postgres-resolved.txt
             target/postgres-sbom.cdx.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Desktop bundle Linux native runtime
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          python3 scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+          if command -v xvfb-run >/dev/null && command -v xauth >/dev/null && python3 -c 'import tkinter' >/dev/null 2>&1; then
+            xvfb-run -a python3 scripts/verify_desktop_bundle.py target/crypg-desktop.zip --ui
+          else echo 'NOT_RUN: Tk/Xvfb GUI prerequisites missing'; fi
+      - name: Desktop bundle Windows native runtime
+        if: runner.os == 'Windows' && success()
+        run: |
+          python scripts/package_desktop.py target/debug/wrapper_core.dll
+          python scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+      - name: Desktop bundle macOS native runtime
+        if: runner.os == 'macOS' && !cancelled()
+        run: |
+          python3 scripts/package_desktop.py target/debug/libwrapper_core.dylib
+          python3 scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+      - name: Archive desktop bundle
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: crypg-desktop-${{ runner.os }}
+          path: target/crypg-desktop.zip
           if-no-files-found: error
           retention-days: 7
       - name: Bounded Android emulator acceptance

@@ -1,0 +1,77 @@
+{
+  "schema": "federation-2.0",
+  "mission": "CryPG-Wrapper Wave 12",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "2f05609524b2c10e830c3682be0b27aa231819a4",
+    "pr": 8
+  },
+  "permission": "bounded existing draft branch and CI; no merge or paid provider calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "actual exact-head CI evidence",
+      "status": "PASS",
+      "evidence": [
+        "49419879783/152117210851",
+        "49419879783/152117211372",
+        "49419879694/152117203968"
+      ]
+    },
+    {
+      "id": "desktop",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "verified extracted host ZIP native ABI",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "language",
+      "owner": "MCP-VSKILLS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "Zig official digest and native ABI smoke",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "emulator/iOS execution",
+      "status": "BLOCKED",
+      "evidence": [
+        "Linux emulator prerequisite missing; macOS queued"
+      ]
+    },
+    {
+      "id": "release",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "desktop",
+        "language",
+        "mobile"
+      ],
+      "acceptance": "independent release review",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

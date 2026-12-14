@@ -43,3 +43,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Master-Welle 11
 [WAVE11](WAVE11.md): Three.js-Szenengraph, lokaler WebGL2-Readback, CPU-Referenz-Fallback, APK-Integrität und Sandbox-Schreibschutz. Keine Hardware- oder Gerätefreigabe ohne Nachweis.
+
+## Master-Welle 12
+[WAVE12](WAVE12.md): Desktop-ZIP-Integrität, native Selbsttests, optionaler Tk-GUI-Test, Zig mit festem Archivhash, Cargo-Abhängigkeitsgraph und Hardware-ABI-Vertrag.
