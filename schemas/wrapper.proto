@@ -1,0 +1,5 @@
+syntax = "proto3";
+package crypg.v1;
+service Wrapper { rpc Add (AddRequest) returns (AddResponse); }
+message AddRequest { sint32 a = 1; sint32 b = 2; }
+message AddResponse { sint32 value = 1; }

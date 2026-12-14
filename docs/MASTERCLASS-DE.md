@@ -16,3 +16,6 @@ Weitere Lektionen: siehe Roadmap; keine Behauptung vollständiger Plattformunter
 
 ## Welle 3: Sicherheit und Plattformen
 Lokale HTTP-Authentifizierung, einmalige Provider-Freigabe, HMAC-Manifeste, Desktop-ZIP und mobile Build-Skripte: siehe [WAVE3](WAVE3.md). Tests verwenden ausschließlich Fake-Transport.
+
+## Welle 4: Lieferkette und Protokolle
+Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Teste mit `python3 -m unittest discover -s tests -p test_wave4.py` nach dem Cargo-Build. Erzeuge eine Cargo-Inventarliste mit `python3 scripts/sbom.py` und einen lokalen Benchmark mit `python3 scripts/benchmark.py target/debug/crypg-wrap`. Keine Live-Freigabe ohne Kostenentscheidung. [Details](WAVE4.md).
