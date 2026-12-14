@@ -7,3 +7,9 @@
 6. Run `cargo run -p wrapper-cli -- benchmark` for a local timing measurement.
 7. Registry and policy deny network/paid access by default; units are not monetary costs.
 Further lessons are planned in the roadmap.
+
+## Wave 2 extension
+- Scalar ABI: high word status, low word int32 bits; see BINDINGS.md.
+- Local contracts: `python3 -m unittest discover -s tests -p test_adapters.py`.
+- MCP subset: `python3 -m adapters.mcp_stdio`; no external providers.
+- WASM: `rustup target add wasm32-unknown-unknown`, `cargo build -p wrapper-core --target wasm32-unknown-unknown`, `node tests/wasm_smoke.mjs`.

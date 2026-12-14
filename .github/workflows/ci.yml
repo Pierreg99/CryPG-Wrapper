@@ -31,3 +31,38 @@ jobs:
           /tmp/crypg-cpp
           python3 tests/python_smoke.py
           python3 scripts/check_roadmap.py
+      - name: SDK and local adapter tests
+        if: runner.os == 'Linux'
+        run: |
+          cargo +stable run --locked -p wrapper-core --example sdk
+          python3 -m unittest discover -s tests -p test_adapters.py
+      - name: Assembly smoke
+        if: runner.os == 'Linux'
+        run: |
+          cc -Iinclude tests/asm_smoke.c bindings/assembly/wrapper.S -Ltarget/debug -lwrapper_core -Wl,-rpath,"$PWD/target/debug" -o /tmp/crypg-asm
+          /tmp/crypg-asm
+      - name: Java JNI smoke
+        if: runner.os == 'Linux'
+        run: |
+          cc -shared -fPIC -Iinclude -I"$JAVA_HOME/include" -I"$JAVA_HOME/include/linux" bindings/java/jni.c -Ltarget/debug -lwrapper_core -Wl,-rpath,"$PWD/target/debug" -o /tmp/libcrypg_jni.so
+          javac -d /tmp/crypg-java bindings/java/crypg/Wrapper.java tests/JavaSmoke.java
+          java -Djava.library.path=/tmp -cp /tmp/crypg-java JavaSmoke
+      - name: Go cgo smoke
+        if: runner.os == 'Linux'
+        run: |
+          export LD_LIBRARY_PATH="$PWD/target/debug${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          (cd bindings/go && go test ./...)
+      - name: Ruby smoke
+        if: runner.os == 'Linux'
+        run: |
+          ruby -Ibindings/ruby -rwrapper -e 'w=Wrapper.new(File.expand_path("target/debug/libwrapper_core.so")); raise unless w.add(-42,2)==-40'
+      - name: PHP FFI smoke
+        if: runner.os == 'Linux'
+        run: |
+          php -d ffi.enable=1 -r 'require "bindings/php/wrapper.php"; $w=new Wrapper(realpath("target/debug/libwrapper_core.so")); if($w->add(-42,2)!==-40) exit(1);'
+      - name: WASM and Node smoke
+        if: runner.os == 'Linux'
+        run: |
+          rustup target add wasm32-unknown-unknown --toolchain stable
+          cargo +stable build --locked -p wrapper-core --target wasm32-unknown-unknown
+          node tests/wasm_smoke.mjs

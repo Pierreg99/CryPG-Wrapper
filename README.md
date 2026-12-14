@@ -11,7 +11,7 @@
 </div>
 
 ## Status / Stand
-Foundation prototype. Rust ABI v1, C/C++/Python generators, local CLI, policy and registry, offline Studio planner. Eighteen targets inventoried; only three generators implemented. CI results must be checked on the actual PR; no production readiness claim.
+Wave 2 prototype: ABI v1 plus scalar packed export, 17 primary-source generator targets, local CLI, policy and registry, offline Studio, local REST/MCP contracts and deterministic provider fixtures. CRYPG remains blocked. [Binding matrix](docs/BINDINGS.md) · [Baseline evidence](docs/EVIDENCE-WAVE1.md) · [Threat model](docs/THREAT-MODEL.md). Live providers, production transports and device packaging are not implemented. New CI results must be checked on the actual PR.
 
 ## Quickstart
 ```sh
@@ -28,7 +28,7 @@ Open `studio/index.html` locally for the offline UI. The UI displays commands, n
 Core • Native FFI • Language bindings • API • AI • MCP • CLI • Database • Desktop • Mobile • Web/WASM • Gaming • Hardware • Libraries • Generator • Studio • Registry • Security • Benchmark • Masterclass/DevOps.
 
 ## Deutsch
-Rust-Kern mit geprüfter Addition, ABI v1, C/C++/Python-Bindings, CLI und lokalem Studio-Prototyp. Netzwerk und kostenpflichtige Aufrufe sind standardmäßig gesperrt. Die übrigen Integrationen sind Roadmap-Ziele, keine implementierten Funktionen.
+Rust-Kern mit geprüfter Addition, ABI v1, 17 Generatorzielen mit unterschiedlichem Teststand, CLI und lokalem Studio-Prototyp. Netzwerk und kostenpflichtige Aufrufe sind standardmäßig gesperrt. Die übrigen Integrationen sind Roadmap-Ziele, keine implementierten Funktionen.
 
 ## Contributing
 Read [agent profiles](AGENTS.md), [security](SECURITY.md), and the [roadmap](docs/ROADMAP.md). Use feature branches and verified PRs. No automatic release or merge. License selection pending owner decision.

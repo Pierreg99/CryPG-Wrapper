@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "functions": [
+    {
+      "name": "crypg_abi_version",
+      "returns": "u32"
+    },
+    {
+      "name": "crypg_add",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returns": {
+        "status": "i32",
+        "value": "i32"
+      }
+    },
+    {
+      "name": "crypg_add_packed",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returns": "i64",
+      "encoding": "high 32 status; low 32 two's-complement value"
+    }
+  ],
+  "status": {
+    "0": "ok",
+    "1": "overflow"
+  }
+}
