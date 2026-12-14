@@ -12,18 +12,21 @@ test -x "$bt/d8"
 test -x "$bt/apksigner"
 test -x "$bt/zipalign"
 echo "Android SDK API 35; build tools: $(basename "$bt")"
+abi="${ANDROID_ABI:-arm64-v8a}"
+case "$abi" in arm64-v8a|x86_64) ;; *) exit 2;; esac
 out="$PWD/target/android-apk"
+if [[ "$abi" == x86_64 ]]; then out="$PWD/target/android-apk-x86_64"; fi
 mkdir -p "$out"
 stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
-mkdir -p "$stage/classes" "$stage/dex" "$stage/apk/lib/arm64-v8a"
+mkdir -p "$stage/classes" "$stage/dex" "$stage/apk/lib/$abi"
 javac -source 8 -target 8 -classpath "$jar" -d "$stage/classes" bindings/java/crypg/Wrapper.java mobile/android/app/MainActivity.java
 mapfile -t classes < <(find "$stage/classes" -name '*.class' | sort)
 "$bt/d8" --min-api 24 --lib "$jar" --output "$stage/dex" "${classes[@]}"
 "$bt/aapt2" link -I "$jar" --manifest mobile/android/app/AndroidManifest.xml -o "$stage/apk/unsigned.apk"
 cp "$stage/dex/classes.dex" "$stage/apk/"
-cp target/android-jni/arm64-v8a/libwrapper_core.so target/android-jni/arm64-v8a/libcrypg_jni.so "$stage/apk/lib/arm64-v8a/"
-(cd "$stage/apk" && zip -q -0 unsigned.apk classes.dex lib/arm64-v8a/*.so)
+cp target/android-jni/$abi/libwrapper_core.so target/android-jni/$abi/libcrypg_jni.so "$stage/apk/lib/$abi/"
+(cd "$stage/apk" && zip -q -0 unsigned.apk classes.dex lib/$abi/*.so)
 "$bt/zipalign" -f 4 "$stage/apk/unsigned.apk" "$stage/aligned.apk"
 # Ephemeral debug key never leaves the temporary directory.
 keytool -genkeypair -keystore "$stage/debug.p12" -storetype PKCS12 -storepass android -keypass android -alias debug -keyalg RSA -keysize 2048 -validity 30 -dname "CN=CryPG CI Debug" -noprompt

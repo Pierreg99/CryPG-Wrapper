@@ -1,0 +1,6 @@
+local add=dofile("bindings/lua/wrapper.lua")(assert(arg[1]))
+assert(add(20,22)==42)
+assert(add(-42,2)==-40)
+assert(not pcall(add,2147483647,1))
+assert(not pcall(add,1.5,2))
+print("LuaJIT FFI smoke passed")

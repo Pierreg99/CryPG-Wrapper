@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Authorized disposable ARM64 test device only; installs debug APK.
+# Authorized disposable test device only; installs debug APK.
 set -euo pipefail
 : "${ANDROID_SERIAL:?Select an authorized disposable ARM64 test device}"
 apk="${1:-target/android-apk/crypg-debug.apk}"
@@ -13,7 +13,9 @@ fi
 device(){ timeout 30 adb -s "$ANDROID_SERIAL" "$@"; }
 device wait-for-device
 [[ "$(device shell getprop sys.boot_completed | tr -d '\r')" == 1 ]]
-device shell getprop ro.product.cpu.abilist | grep -q arm64-v8a
+abi="${ANDROID_ABI:-arm64-v8a}"
+case "$abi" in arm64-v8a|x86_64) ;; *) exit 2;; esac
+device shell getprop ro.product.cpu.abilist | tr -d '\r' | tr ',' '\n' | grep -Fx "$abi"
 device shell getprop ro.build.version.sdk
 dump="/data/local/tmp/crypg-smoke-$$.xml"
 cleanup(){ device shell rm -f "$dump" >/dev/null 2>&1 || true; device shell am force-stop crypg.demo >/dev/null 2>&1 || true; }

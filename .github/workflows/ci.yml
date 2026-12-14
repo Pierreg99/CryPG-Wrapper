@@ -89,6 +89,7 @@ jobs:
           python3 -m venv target/integration-venv
           target/integration-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/integration-install-report.json -r requirements-integration.lock.txt
           python3 scripts/hash_lock_from_report.py target/integration-install-report.json requirements-integration.lock.txt > target/integration-hashed.lock.txt
+          bash scripts/replay_hash_lock.sh target/integration-hashed.lock.txt
           target/integration-venv/bin/python -m pip check
           target/integration-venv/bin/python -m pip freeze > target/python-resolved.txt
           target/integration-venv/bin/python -m unittest discover -s tests -p integration_network.py
@@ -154,6 +155,7 @@ jobs:
           python3 -m venv target/mcp-venv
           target/mcp-venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: --report target/mcp-install-report.json -r requirements-mcp-sdk.lock.txt
           python3 scripts/hash_lock_from_report.py target/mcp-install-report.json requirements-mcp-sdk.lock.txt > target/mcp-hashed.lock.txt
+          bash scripts/replay_hash_lock.sh target/mcp-hashed.lock.txt
           target/mcp-venv/bin/python -m pip check
           target/mcp-venv/bin/python -m pip freeze > target/mcp-resolved.txt
           target/mcp-venv/bin/python scripts/integration_sbom.py > target/mcp-sbom.cdx.json
@@ -197,3 +199,20 @@ jobs:
       - name: Host ABI matrix macOS
         if: runner.os == 'macOS' && !cancelled()
         run: python3 tests/abi_matrix.py target/debug/libwrapper_core.dylib
+      - name: Additional installed language smoke tests
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          export LD_LIBRARY_PATH="$PWD/target/debug${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+          if command -v luajit >/dev/null; then luajit tests/lua_smoke.lua "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: LuaJIT missing'; fi
+          if command -v dart >/dev/null; then dart tests/dart_smoke.dart "$PWD/target/debug/libwrapper_core.so"; else echo 'NOT_RUN: Dart missing'; fi
+          if command -v zig >/dev/null; then zig test -lc -Ltarget/debug -lwrapper_core --dep wrapper -Mroot=tests/zig_smoke.zig -Mwrapper=bindings/zig/wrapper.zig; else echo 'NOT_RUN: Zig missing'; fi
+          if command -v tsc >/dev/null; then tsc --strict --noEmit --target es2022 --module nodenext tests/typescript_smoke.mts && echo 'TypeScript declaration smoke passed'; else echo 'NOT_RUN: TypeScript missing'; fi
+      - name: Swift host ABI on installed Linux compiler
+        if: runner.os == 'Linux' && !cancelled()
+        run: |
+          if ! command -v swiftc >/dev/null; then echo 'NOT_RUN: Swift compiler missing'; exit 0; fi
+          swiftc -I bindings/swift -L target/debug -Xlinker -rpath -Xlinker "$PWD/target/debug" bindings/swift/Wrapper.swift tests/SwiftSmoke.swift -o /tmp/crypg-swift-linux
+          /tmp/crypg-swift-linux
+      - name: Mobile shell validation
+        if: runner.os == 'Linux' && !cancelled()
+        run: bash -n scripts/build_android.sh scripts/package_android_apk.sh scripts/android_device_smoke.sh scripts/android_emulator_smoke.sh scripts/build_ios.sh

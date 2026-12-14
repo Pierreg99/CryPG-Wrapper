@@ -31,3 +31,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 
 ## Welle 7: bestätigte SDK- und Fuzzing-Abnahme
 [EVIDENCE-WAVE7](EVIDENCE-WAVE7.md) dokumentiert echte Ergebnisse. [Nachprüfung](WAVE7-FOLLOWUP.md): Hash-Lock je Runner, Sandbox-Negativtest und expliziter Android-Gerätetest. Keine vollständige Plattform- oder Release-Freigabe.
+
+## Master-Welle 8
+[Plattform- und Lieferkettenabnahme](WAVE8.md): XCFramework-Slices, optionaler x86_64-Emulator, Hash-Lock-Replay, zusätzliche Sprachprüfungen und Tastaturtests. [Federation-Handoff](FEDERATION-WAVE8.json). Keine Gerätefreigabe ohne Logs.
