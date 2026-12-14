@@ -42,6 +42,10 @@ with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             page.locator("#wasm-file").set_input_files(str(root/"target/wasm32-unknown-unknown/debug/wrapper_core.wasm"))
             page.get_by_role("button",name="Run local add").click()
             expect(page.locator("#wasm-result")).to_have_text("42",timeout=8000)
+            page.get_by_role("button",name="Probe graphics").click()
+            result=page.locator("#graphics-result").inner_text()
+            assert result in ("WEBGL2 · PASS · hardware UNKNOWN","CPU_REFERENCE · FALLBACK · hardware UNKNOWN"),result
+            print("Graphics probe backend:",result)
             assert not errors,errors
             browser.close()
     finally:server.shutdown();thread.join(4)

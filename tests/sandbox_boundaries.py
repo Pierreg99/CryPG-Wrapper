@@ -26,4 +26,4 @@ with tempfile.TemporaryDirectory() as d,socket.socket() as listener:
     try:run_signed_add(value,artifact+b"x",sig,public,20,22)
     except PermissionError:pass
     else:raise AssertionError("tampered artifact accepted")
-print("Signed sandbox: host marker hidden, host loopback inaccessible, tampering rejected")
+print("Signed sandbox: host marker hidden, host loopback inaccessible, tmp write denied, tampering rejected")

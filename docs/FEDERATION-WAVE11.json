@@ -1,0 +1,88 @@
+{
+  "schema": "federation-2.0",
+  "mission": "CryPG-Wrapper Wave 11",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "d5edb7ba38c0e242f427aa8c66b61a09852d131d",
+    "pr": 8
+  },
+  "permission": "bounded existing draft branch and CI; no merge or paid provider calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "actual Linux/Windows evidence for exact SHA",
+      "status": "PASS",
+      "evidence": [
+        "49419272662/152115064937",
+        "49419272662/152115064953"
+      ]
+    },
+    {
+      "id": "data",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "local PostgreSQL and vector capacity",
+      "status": "PASS",
+      "evidence": [
+        "49419272662/152115064937"
+      ]
+    },
+    {
+      "id": "mobile",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "emulator/iOS execution",
+      "status": "BLOCKED",
+      "evidence": [
+        "emulator prerequisite missing; macOS queued"
+      ]
+    },
+    {
+      "id": "graphics",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "Three.js scene graph and WebGL readback or explicit fallback",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "security",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "signed sandbox write boundary and APK integrity",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "release",
+      "owner": "Master Delivery Review",
+      "depends_on": [
+        "mobile",
+        "graphics",
+        "security"
+      ],
+      "acceptance": "independent release approval",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

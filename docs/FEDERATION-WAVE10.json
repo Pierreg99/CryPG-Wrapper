@@ -1,0 +1,76 @@
+{
+  "schema": "federation-2.0",
+  "mission": "CryPG-Wrapper Wave 10",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "2744b80daed556822359a0e0d3316c07885c1fb9",
+    "pr": 7
+  },
+  "permission": "feature branch and bounded existing runner CI; no merge or paid calls",
+  "privacy": "public repository evidence only",
+  "budget": {
+    "max_tool_calls": 32,
+    "max_tokens": 24000,
+    "max_seconds": 600,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "acceptance": "historical exact SHA evidence",
+      "status": "PASS",
+      "evidence": [
+        "49418505783",
+        "49418505893"
+      ]
+    },
+    {
+      "id": "data",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "isolated PostgreSQL and vector capacity",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "platform",
+      "owner": "Cryo Planner",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "emulator and iOS",
+      "status": "BLOCKED",
+      "evidence": [
+        "macOS queued; KVM/image availability unverified"
+      ]
+    },
+    {
+      "id": "supply",
+      "owner": "MCP-VSKILLS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "combined package and toolchain inventory",
+      "status": "NOT_RUN",
+      "evidence": []
+    },
+    {
+      "id": "review",
+      "owner": "CRYNEX Unified",
+      "depends_on": [
+        "data",
+        "platform",
+        "supply"
+      ],
+      "acceptance": "independent release review",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical owners; no external agent execution claimed. Limits are policy, actual resource usage not measured. Rollback: revert feature commit before merge."
+}

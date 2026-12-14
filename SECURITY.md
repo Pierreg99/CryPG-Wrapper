@@ -18,3 +18,7 @@ Wave 7: modern MCP cache scope private, ttlMs zero. Device smoke requires explic
 Wave 7 follow-up: positive signed sandbox roundtrip observed on prior commit; new benign filesystem/network boundary probe pending. Hash lock outputs omit registry URLs; no universal lock or certified sandbox claim. See docs/EVIDENCE-WAVE7.md.
 
 Wave 9: native sandbox /tmp is now an empty read-only mount; no host fallback. Local vector store path and PostgreSQL connection are operator-owned; no external database connection is created. Studio JSON import validates the DAG and never executes it. New security regression pending.
+
+Wave 11: benign signed sandbox probe tests temporary-directory write denial. Graphics probe does not query vendor IDs or make network requests. APK manifest validation checks integrity, not authenticity or release authorization. New tests pending.
+
+Wave 12: desktop archive verification is for trusted CI-built bundles only. Exact members and file hashes are checked before execution; hashes are not signatures. Zig fallback uses pinned official digest; no global installation. New tests pending.

@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+import {Scene,Object3D,Vector3} from "../target/ts-tool/node_modules/three/build/three.module.js";
+import {loadWrapper} from "../bindings/javascript/wrapper.mjs";
+import {bindThreePosition} from "../bindings/game/three.mjs";
+const wrapper=await loadWrapper(await readFile("target/wasm32-unknown-unknown/debug/wrapper_core.wasm"));
+const scene=new Scene(),parent=new Object3D(),actor=new Object3D();
+parent.position.x=5; actor.position.set(20,3,-2); scene.add(parent);parent.add(actor);
+const binding=bindThreePosition(wrapper,actor);
+assert.equal(binding.update(22),42);
+assert.deepEqual(actor.getWorldPosition(new Vector3()).toArray(),[47,3,-2]);
+binding.reset(2147483647);
+assert.throws(()=>binding.update(1),/overflow/);
+assert.equal(actor.position.x,2147483647);
+assert.equal(binding.value,2147483647);
+console.log("Three.js Object3D scene graph and WASM ABI smoke passed");
