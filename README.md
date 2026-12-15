@@ -52,3 +52,6 @@ Wave 16: public CPG program container integration; native Wrapper roundtrip and 
 CPG v2: multi-target program container and three-host native library roundtrip added; public contract pinned, production signing remains external. CI pending.
 
 Wave 16 follow-up: three-host logical library ownership passed; iOS simulator boot timed out; CPG v1/v2 Linux and v2 Windows native library roundtrips passed in prior PR #11 CI. New simulator readiness, EGL retry and responsive Studio gates pending. No production signing.
+
+## Astra Wave 17
+[Guide](docs/WAVE17.md) · [Evidence](docs/EVIDENCE-WAVE17.md) · [Federation](docs/FEDERATION-WAVE17.json). Wave 16 CI: CPG Linux/Windows passed; simulator migration and EGL metadata/download failure repaired in this draft; new acceptance pending.

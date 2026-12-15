@@ -18,15 +18,25 @@ def wait_for_boot(udid):
     try:
         run("xcrun","simctl","bootstatus",udid,"-b",timeout=210)
     except subprocess.TimeoutExpired as exc:
-        print("FAIL: simulator boot readiness timeout; app not launched",flush=True)
+        print("Simulator boot readiness timeout; app not yet launched",flush=True)
         print("Boot output:",str(exc.stdout or "")[-4000:],flush=True)
+        state=None
         try:
             devices=json.loads(run("xcrun","simctl","list","devices","-j",timeout=10))
             for group in devices.get("devices",{}).values():
                 for device in group:
-                    if device.get("udid")==udid:print("Disposable simulator state:",device.get("state"),flush=True)
+                    if device.get("udid")==udid:
+                        state=device.get("state")
+                        print("Disposable simulator state:",state,flush=True)
         except (subprocess.SubprocessError,ValueError):
             pass
+        # Data migration may stall even with a booted simulator. Only a real
+        # successful app install, launch and ABI sentinel can pass the smoke.
+        output=exc.stdout or b""
+        if isinstance(output,bytes):output=output.decode("utf-8","replace")
+        if state=="Booted" and "Waiting on Data Migration" in output:
+            print("Boot migration incomplete; attempting actual app acceptance on disposable simulator",flush=True)
+            return
         raise
     print("Simulator boot readiness passed",flush=True)
 

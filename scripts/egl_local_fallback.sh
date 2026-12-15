@@ -14,13 +14,19 @@ download(){ (cd "$tmp" && ulimit -f 65536 && timeout 30 apt-get -o Acquire::Retr
 if ! download libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri; then
   # A stale mirror candidate may return HTTP 404. One other matching indexed
   # Mesa version is allowed; never mix driver versions or bypass authentication.
-  candidate="$(apt-cache policy libegl-mesa0 | awk '/Candidate:/{print $2;exit}')"
+  if ! policy="$(apt-cache policy libegl-mesa0 2>&1)"; then
+    echo "BLOCKED: APT candidate metadata unavailable"; exit 0
+  fi
+  candidate="$(printf '%s\n' "$policy" | awk '/Candidate:/ && !found {print $2;found=1}')"
   alternative=""
+  if ! versions="$(apt-cache madison libegl-mesa0 2>&1)"; then
+    echo "BLOCKED: alternative APT metadata unavailable"; exit 0
+  fi
   while IFS= read -r version; do
     if [[ -n "$version" && "$version" != "$candidate" ]] && apt-cache show "libgl1-mesa-dri=$version" >/dev/null 2>&1; then
       alternative="$version"; break
     fi
-  done < <(apt-cache madison libegl-mesa0 | awk -F"|" '{gsub(/^[ \t]+|[ \t]+$/,"",$2);print $2}')
+  done < <(printf '%s\n' "$versions" | awk -F"|" '{gsub(/^[ \t]+|[ \t]+$/,"",$2);print $2}')
   if [[ -z "$alternative" ]]; then echo "BLOCKED: no alternative indexed matching Mesa version"; exit 0; fi
   rm -f "$tmp/"*.deb
   echo "Trying one matching Mesa version from existing indexes: $alternative"
@@ -34,7 +40,10 @@ for deb in "$tmp/"*.deb; do
   version="$(dpkg-deb -f "$deb" Version)"
   arch="$(dpkg-deb -f "$deb" Architecture)"
   digest="$(sha256sum "$deb" | cut -d" " -f1)"
-  apt-cache show "$name:$arch=$version" | grep -Fx "SHA256: $digest" >/dev/null
+  metadata="$(apt-cache show "$name:$arch=$version")"
+  if ! grep -Fx "SHA256: $digest" <<<"$metadata" >/dev/null; then
+    echo "FAIL: indexed package digest mismatch" >&2; exit 1
+  fi
   printf "%s %s %s %s\n" "$name" "$version" "$arch" "$digest"
   dpkg-deb -x "$deb" "$tmp/root"
 done

@@ -63,3 +63,6 @@ Starte `python3 -m adapters.mcp_modern_stdio` für den modernen MCP-Subset. Test
 [CPG-Integration](CPG-INTEGRATION.md): kompiliertes Programm oder Bibliothek als Zielplattform-Variante verpacken, extern autorisiert signieren, prüfen und ohne Auto-Start installieren.
 
 Wave 16 Nachtrag: iOS-Bootdiagnostik, versionsgleicher EGL-Paket-Fallback aus vorhandenen APT-Indizes und Studio-Fokus-/Viewport-Test. CPG-Testsignaturen sind keine Produktionsfreigabe.
+
+## Welle 17
+[Wave 17](WAVE17.md): unabhängige CPG-Abnahme, tatsächlicher Simulator-App-Nachweis und begrenzte APT-Metadatenfehlerbehandlung.
