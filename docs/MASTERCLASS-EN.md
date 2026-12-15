@@ -55,3 +55,14 @@ Run `python3 -m adapters.mcp_modern_stdio` for the modern subset. After Cargo bu
 
 ## Astra Master Wave 15
 [WAVE15](WAVE15.md): disposable iOS simulator, strict Ed25519 verification and SBOM coverage report. No production signature or device approval without evidence.
+
+## Astra Master Wave 16
+[CPG program format](CPG-INTEGRATION.md) and [WAVE16](WAVE16.md): pack the real Wrapper library, test signature, integrity, installation and ABI verification. Production keys remain external.
+
+## CPG program format
+[CPG integration](CPG-INTEGRATION.md): package native or compiled artifacts by platform, sign externally with authorization, verify and install without auto-execution.
+
+Wave 16 follow-up: simulator boot diagnostics, matching-version EGL fallback from existing APT indexes and Studio focus/viewport test. CPG test signatures are not release approval.
+
+## Wave 17
+[Wave 17](WAVE17.md): independent CPG acceptance, actual simulator app evidence and bounded APT metadata failure handling.

@@ -1,0 +1,78 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Wave 17",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "6b71ec4a7495b359988d331e8f07c51f1940d48b",
+    "pr": 11
+  },
+  "permission": "existing draft branch and CI only; no merge or permission escalation",
+  "privacy": "public contracts and evidence only",
+  "budget": {
+    "max_parallel": 1,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "owner": "Master Delivery Review",
+      "depends_on": [],
+      "status": "PASS",
+      "acceptance": "actual CI diagnosis",
+      "evidence": [
+        "49426061110"
+      ]
+    },
+    {
+      "id": "cpg",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "status": "PARTIAL",
+      "acceptance": "all three native host roundtrips",
+      "evidence": [
+        "152138613184",
+        "152138613445"
+      ]
+    },
+    {
+      "id": "simulator",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "status": "FAIL",
+      "acceptance": "actual app ABI sentinel",
+      "evidence": [
+        "152138612680"
+      ]
+    },
+    {
+      "id": "egl",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "status": "FAIL",
+      "acceptance": "native framebuffer",
+      "evidence": [
+        "152138613184"
+      ]
+    },
+    {
+      "id": "release",
+      "owner": "Master Delivery Review",
+      "depends_on": [
+        "cpg",
+        "simulator",
+        "egl"
+      ],
+      "status": "BLOCKED",
+      "acceptance": "independent review and trusted release signature",
+      "evidence": []
+    }
+  ],
+  "note": "Historical gate states. New regression pending. Logical owners only."
+}

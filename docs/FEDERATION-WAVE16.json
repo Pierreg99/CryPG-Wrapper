@@ -1,0 +1,95 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Wave 16 + CPG",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "a688d9294529964cc757bfb4b5555f60ea3e86f1",
+    "pr": 10
+  },
+  "permission": "bounded feature branch and existing CI; no merge, permission escalation or paid provider calls",
+  "privacy": "public repository evidence only; external signer not fetched",
+  "budget": {
+    "max_parallel": 1,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "status": "PASS",
+      "acceptance": "historical Linux/Windows CI",
+      "evidence": [
+        "49423506404/152129750128",
+        "49423506404/152129750465"
+      ]
+    },
+    {
+      "id": "cpg",
+      "status": "PASS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "real Wrapper library CPG roundtrip",
+      "evidence": [
+        "49424382850/152132840889",
+        "49424382850/152132841423"
+      ]
+    },
+    {
+      "id": "egl",
+      "status": "BLOCKED",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "native readback with bounded fallback",
+      "evidence": [
+        "49424382850/152132840889: Mesa packages HTTP 404"
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "FAIL",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "actual device execution",
+      "evidence": [
+        "49423506404/152129750378: bootstatus timeout 120s; Android prerequisites missing"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "BLOCKED",
+      "depends_on": [
+        "cpg",
+        "egl",
+        "mobile"
+      ],
+      "acceptance": "independent review and authorized release",
+      "evidence": []
+    },
+    {
+      "id": "ownership",
+      "owner": "Master Delivery Review",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "three-host logical ownership",
+      "status": "PASS",
+      "evidence": [
+        "49423506404"
+      ]
+    },
+    {
+      "id": "studio",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "textarea focus and mobile viewport",
+      "status": "NOT_RUN",
+      "evidence": []
+    }
+  ],
+  "note": "Logical gates, no background agents. No production signing. Existing matrix retained. Historical gates only; patched regression pending."
+}

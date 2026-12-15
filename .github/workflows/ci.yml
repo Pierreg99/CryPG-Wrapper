@@ -86,6 +86,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_wave12.py
           python3 -m unittest discover -s tests -p test_wave13.py
           python3 -m unittest discover -s tests -p test_wave14.py
+          python3 -m unittest discover -s tests -p test_wave17.py
           python3 scripts/sbom.py > target/sbom.cdx.json
           python3 -m json.tool target/sbom.cdx.json > /dev/null
           python3 scripts/benchmark.py target/debug/crypg-wrap
@@ -138,10 +139,6 @@ jobs:
           path: target/android-apk/
           if-no-files-found: error
           retention-days: 7
-      - name: Bounded iOS simulator acceptance
-        if: runner.os == 'macOS' && success()
-        timeout-minutes: 7
-        run: python3 scripts/ios_simulator_smoke.py
       - name: Archive iOS framework
         if: runner.os == 'macOS' && !cancelled()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
@@ -296,6 +293,26 @@ jobs:
         run: |
           python3 scripts/package_desktop.py target/debug/libwrapper_core.dylib
           python3 scripts/verify_desktop_bundle.py target/crypg-desktop.zip
+      - name: Checkout pinned public CPG tool
+        if: success()
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: Pierreg99/CryPGPackages
+          ref: 3d1221d23d587b8e7fef947d0a73fc12847eeb9e
+          path: target/cpg-tool
+          persist-credentials: false
+      - name: CPG compiled Wrapper roundtrip
+        if: runner.os == 'Linux' && success()
+        timeout-minutes: 2
+        run: python3 tests/cpg_wrapper_smoke.py target/cpg-tool/cpg.py
+      - name: CPG v2 native Wrapper roundtrip
+        if: success()
+        timeout-minutes: 2
+        run: python tests/cpg_multi_wrapper_smoke.py target/cpg-tool/cpg_multi.py
+      - name: Bounded iOS simulator acceptance
+        if: runner.os == 'macOS' && success()
+        timeout-minutes: 8
+        run: python3 scripts/ios_simulator_smoke.py
       - name: Native graphics readback Linux
         if: runner.os == 'Linux' && !cancelled()
         run: bash scripts/native_graphics_smoke.sh
@@ -344,5 +361,6 @@ jobs:
           path: |
             target/release-evidence.json
             target/native-graphics.log
+            target/egl-package-hashes.txt
           if-no-files-found: error
           retention-days: 7
