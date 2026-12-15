@@ -46,6 +46,10 @@ with ThreadingHTTPServer(("127.0.0.1",0),handler) as server:
             result=page.locator("#graphics-result").inner_text()
             assert result in ("WEBGL2 · PASS · hardware UNKNOWN","CPU_REFERENCE · FALLBACK · hardware UNKNOWN"),result
             print("Graphics probe backend:",result)
+            page.get_by_label("Project JSON").focus()
+            expect(page.get_by_label("Project JSON")).to_be_focused()
+            page.set_viewport_size({"width":360,"height":800})
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"),"mobile horizontal overflow"
             assert not errors,errors
             browser.close()
     finally:server.shutdown();thread.join(4)

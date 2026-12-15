@@ -13,6 +13,23 @@ import time
 def run(*cmd,timeout=30):
     return subprocess.check_output(cmd,text=True,timeout=timeout).strip()
 
+def wait_for_boot(udid):
+    print("Waiting for disposable simulator boot (max 210 seconds)",flush=True)
+    try:
+        run("xcrun","simctl","bootstatus",udid,"-b",timeout=210)
+    except subprocess.TimeoutExpired as exc:
+        print("FAIL: simulator boot readiness timeout; app not launched",flush=True)
+        print("Boot output:",str(exc.stdout or "")[-4000:],flush=True)
+        try:
+            devices=json.loads(run("xcrun","simctl","list","devices","-j",timeout=10))
+            for group in devices.get("devices",{}).values():
+                for device in group:
+                    if device.get("udid")==udid:print("Disposable simulator state:",device.get("state"),flush=True)
+        except (subprocess.SubprocessError,ValueError):
+            pass
+        raise
+    print("Simulator boot readiness passed",flush=True)
+
 def main():
     if platform.system()!="Darwin" or platform.machine()!="arm64":
         print("BLOCKED: arm64 macOS simulator host required");return
@@ -44,7 +61,7 @@ def main():
             if not re.fullmatch(r"[A-Fa-f0-9-]{36}",candidate):raise RuntimeError("invalid new simulator identifier")
             udid=candidate
             run("xcrun","simctl","boot",udid,timeout=60)
-            run("xcrun","simctl","bootstatus",udid,"-b",timeout=120)
+            wait_for_boot(udid)
             run("xcrun","simctl","install",udid,str(app),timeout=45)
             run("xcrun","simctl","launch",udid,bundle,timeout=30)
             container=pathlib.Path(run("xcrun","simctl","get_app_container",udid,bundle,"data"))

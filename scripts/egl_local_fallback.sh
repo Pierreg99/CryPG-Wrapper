@@ -3,19 +3,39 @@
 # On disposable Linux CI only. No driver installation or physical GPU claim.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ "$(uname -m)" != x86_64 ]] || ! command -v apt-get >/dev/null || ! command -v dpkg-deb >/dev/null; then
+if [[ "$(uname -m)" != x86_64 ]] || ! command -v apt-get >/dev/null || ! command -v dpkg-deb >/dev/null || ! command -v apt-cache >/dev/null; then
   echo "BLOCKED: EGL package fallback unavailable"; exit 0
 fi
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 # Bound download and workspace size; package signatures/hashes checked by APT.
 # Do not install or extract arbitrary packages or invoke maintainer scripts.
-if ! (cd "$tmp" && ulimit -f 65536 && timeout 60 apt-get download libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri); then
-  echo "BLOCKED: EGL packages not available within download budget"; exit 0
+download(){ (cd "$tmp" && ulimit -f 65536 && timeout 30 apt-get -o Acquire::Retries=0 download "$@"); }
+if ! download libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri; then
+  # A stale mirror candidate may return HTTP 404. One other matching indexed
+  # Mesa version is allowed; never mix driver versions or bypass authentication.
+  candidate="$(apt-cache policy libegl-mesa0 | awk '/Candidate:/{print $2;exit}')"
+  alternative=""
+  while IFS= read -r version; do
+    if [[ -n "$version" && "$version" != "$candidate" ]] && apt-cache show "libgl1-mesa-dri=$version" >/dev/null 2>&1; then
+      alternative="$version"; break
+    fi
+  done < <(apt-cache madison libegl-mesa0 | awk -F"|" '{gsub(/^[ \t]+|[ \t]+$/,"",$2);print $2}')
+  if [[ -z "$alternative" ]]; then echo "BLOCKED: no alternative indexed matching Mesa version"; exit 0; fi
+  rm -f "$tmp/"*.deb
+  echo "Trying one matching Mesa version from existing indexes: $alternative"
+  if ! download libegl1 libgles2 "libegl-mesa0=$alternative" "libgl1-mesa-dri=$alternative"; then
+    echo "BLOCKED: alternate EGL packages unavailable"; exit 0
+  fi
 fi
 mkdir "$tmp/root"
 for deb in "$tmp/"*.deb; do
-  dpkg-deb -f "$deb" Package Version
+  name="$(dpkg-deb -f "$deb" Package)"
+  version="$(dpkg-deb -f "$deb" Version)"
+  arch="$(dpkg-deb -f "$deb" Architecture)"
+  digest="$(sha256sum "$deb" | cut -d" " -f1)"
+  apt-cache show "$name:$arch=$version" | grep -Fx "SHA256: $digest" >/dev/null
+  printf "%s %s %s %s\n" "$name" "$version" "$arch" "$digest"
   dpkg-deb -x "$deb" "$tmp/root"
 done
 mkdir -p target

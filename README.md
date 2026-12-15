@@ -50,3 +50,5 @@ Wave 15 adds bounded disposable iOS simulator execution, strict Ed25519 evidence
 Wave 16: public CPG program container integration; native Wrapper roundtrip and bounded EGL fallback pending. Wave 15 Linux/Windows passed; macOS queued. No private signing source or production key in public CI.
 
 CPG v2: multi-target program container and three-host native library roundtrip added; public contract pinned, production signing remains external. CI pending.
+
+Wave 16 follow-up: three-host logical library ownership passed; iOS simulator boot timed out; CPG v1/v2 Linux and v2 Windows native library roundtrips passed in prior PR #11 CI. New simulator readiness, EGL retry and responsive Studio gates pending. No production signing.

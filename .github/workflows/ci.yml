@@ -140,7 +140,7 @@ jobs:
           retention-days: 7
       - name: Bounded iOS simulator acceptance
         if: runner.os == 'macOS' && success()
-        timeout-minutes: 7
+        timeout-minutes: 8
         run: python3 scripts/ios_simulator_smoke.py
       - name: Archive iOS framework
         if: runner.os == 'macOS' && !cancelled()

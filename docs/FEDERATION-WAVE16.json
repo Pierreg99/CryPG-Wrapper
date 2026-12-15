@@ -25,31 +25,36 @@
     },
     {
       "id": "cpg",
-      "status": "NOT_RUN",
+      "status": "PASS",
       "depends_on": [
         "baseline"
       ],
       "acceptance": "real Wrapper library CPG roundtrip",
-      "evidence": []
+      "evidence": [
+        "49424382850/152132840889",
+        "49424382850/152132841423"
+      ]
     },
     {
       "id": "egl",
-      "status": "NOT_RUN",
+      "status": "BLOCKED",
       "depends_on": [
         "baseline"
       ],
       "acceptance": "native readback with bounded fallback",
-      "evidence": []
+      "evidence": [
+        "49424382850/152132840889: Mesa packages HTTP 404"
+      ]
     },
     {
       "id": "mobile",
-      "status": "BLOCKED",
+      "status": "FAIL",
       "depends_on": [
         "baseline"
       ],
       "acceptance": "actual device execution",
       "evidence": [
-        "macOS queued; Android prerequisites missing"
+        "49423506404/152129750378: bootstatus timeout 120s; Android prerequisites missing"
       ]
     },
     {
@@ -62,7 +67,29 @@
       ],
       "acceptance": "independent review and authorized release",
       "evidence": []
+    },
+    {
+      "id": "ownership",
+      "owner": "Master Delivery Review",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "three-host logical ownership",
+      "status": "PASS",
+      "evidence": [
+        "49423506404"
+      ]
+    },
+    {
+      "id": "studio",
+      "owner": "Astra",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "textarea focus and mobile viewport",
+      "status": "NOT_RUN",
+      "evidence": []
     }
   ],
-  "note": "Logical gates, no background agents. No production signing. Existing matrix retained."
+  "note": "Logical gates, no background agents. No production signing. Existing matrix retained. Historical gates only; patched regression pending."
 }
