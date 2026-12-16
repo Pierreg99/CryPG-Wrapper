@@ -66,3 +66,6 @@ Wave 16 Nachtrag: iOS-Bootdiagnostik, versionsgleicher EGL-Paket-Fallback aus vo
 
 ## Welle 17
 [Wave 17](WAVE17.md): unabhängige CPG-Abnahme, tatsächlicher Simulator-App-Nachweis und begrenzte APT-Metadatenfehlerbehandlung.
+
+## Welle 18
+[Wave 18](WAVE18.md): CPG-Runtime auf drei Desktop-Systemen, Auswahl installierter iOS-Runtimes und versionsgleiche EGL-Abhängigkeiten. Keine Produktionsfreigabe.

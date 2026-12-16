@@ -35,9 +35,10 @@ def main():
     clear=bind(gl,"glClear",None,U)
     read=bind(gl,"glReadPixels",None,I,I,I,I,U,U,P)
     error=bind(gl,"glGetError",U)
+    egl_error=bind(egl,"eglGetError",I)
     d=get(None)
     if not d or not init(d,None,None):
-        print("BLOCKED: EGL runtime display unavailable")
+        print("BLOCKED: EGL runtime display unavailable; EGL error",hex(egl_error()))
         return 77
     s=c=None
     try:

@@ -40,21 +40,29 @@ def wait_for_boot(udid):
         raise
     print("Simulator boot readiness passed",flush=True)
 
+def select_runtime(catalog):
+    # Prefer the oldest compatible installed runtime instead of repeatedly
+    # selecting the newest migration-prone runtime. Never download an image.
+    candidates=[]
+    for runtime in catalog.get("runtimes",[]):
+        if not runtime.get("isAvailable") or not runtime["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-"):
+            continue
+        version=tuple(map(int,runtime["version"].split(".")))
+        if version[0]<15:continue
+        for device in catalog.get("devices",{}).get(runtime["identifier"],[]):
+            if device.get("isAvailable") and device.get("deviceTypeIdentifier") and device.get("name","").startswith("iPhone"):
+                candidates.append((version,runtime["identifier"],device["deviceTypeIdentifier"]))
+    return min(candidates) if candidates else None
+
 def main():
     if platform.system()!="Darwin" or platform.machine()!="arm64":
         print("BLOCKED: arm64 macOS simulator host required");return
     catalog=json.loads(run("xcrun","simctl","list","-j"))
-    runtimes=[r for r in catalog.get("runtimes",[]) if r.get("isAvailable") and r["identifier"].startswith("com.apple.CoreSimulator.SimRuntime.iOS-")]
-    types=[d for d in catalog.get("devicetypes",[]) if d.get("name","").startswith("iPhone")]
-    if not runtimes or not types:
-        print("BLOCKED: installed iOS runtime or device type unavailable");return
-    runtime=max(runtimes,key=lambda r:tuple(map(int,r["version"].split("."))))
-    # Select an available device type already represented under this runtime.
-    existing=catalog.get("devices",{}).get(runtime["identifier"],[])
-    candidates=[d for d in existing if d.get("isAvailable") and d.get("deviceTypeIdentifier") and d.get("name","").startswith("iPhone")]
-    if not candidates:
-        print("BLOCKED: no installed compatible iPhone device type");return
-    kind=candidates[0]["deviceTypeIdentifier"]
+    selection=select_runtime(catalog)
+    if selection is None:
+        print("BLOCKED: no installed compatible iPhone runtime/type");return
+    version,runtime_id,kind=selection
+    print("Selected installed iOS runtime:",runtime_id,"device type:",kind,flush=True)
     root=pathlib.Path.cwd()
     lib=root/"target/aarch64-apple-ios-sim/release/libwrapper_core.a"
     if not lib.is_file():raise RuntimeError("simulator library missing")
@@ -67,13 +75,19 @@ def main():
         run("codesign","--force","--sign","-",str(app))
         udid=None
         try:
-            candidate=run("xcrun","simctl","create","CryPG-CI-Disposable",kind,runtime["identifier"])
+            candidate=run("xcrun","simctl","create","CryPG-CI-Disposable",kind,runtime_id)
             if not re.fullmatch(r"[A-Fa-f0-9-]{36}",candidate):raise RuntimeError("invalid new simulator identifier")
             udid=candidate
             run("xcrun","simctl","boot",udid,timeout=60)
             wait_for_boot(udid)
             run("xcrun","simctl","install",udid,str(app),timeout=45)
-            run("xcrun","simctl","launch",udid,bundle,timeout=30)
+            print("Simulator app installed; launching native ABI smoke",flush=True)
+            try:
+                run("xcrun","simctl","launch",udid,bundle,timeout=60)
+            except subprocess.TimeoutExpired as exc:
+                print("FAIL: app launch timed out; no runtime acceptance",flush=True)
+                print("Launch output:",str(exc.stdout or "")[-2000:],flush=True)
+                raise
             container=pathlib.Path(run("xcrun","simctl","get_app_container",udid,bundle,"data"))
             result=container/"Documents/crypg-smoke.txt"
             for _ in range(30):

@@ -1,0 +1,87 @@
+{
+  "schema": "federation-2.0",
+  "mission": "Astra Wave 18",
+  "source": {
+    "repo": "Pierreg99/CryPG-Wrapper",
+    "commit": "7bc3b3c0274dd03d0757715238da5adea03ffdd1",
+    "pr": 11
+  },
+  "permission": "existing bounded CI and draft branch; no merge or permission escalation",
+  "privacy": "public evidence only",
+  "budget": {
+    "max_parallel": 1,
+    "max_cost": 0,
+    "currency": "EUR"
+  },
+  "nodes": [
+    {
+      "id": "baseline",
+      "status": "PASS",
+      "acceptance": "actual baseline diagnosis",
+      "evidence": [
+        "49448997043",
+        "49455718080"
+      ]
+    },
+    {
+      "id": "cpg",
+      "status": "PASS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "three-host native CPG v2 with test key",
+      "evidence": [
+        "152217442307",
+        "152217442733",
+        "152217442846"
+      ]
+    },
+    {
+      "id": "ios",
+      "status": "FAIL",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "actual app ABI sentinel",
+      "evidence": [
+        "152217442733",
+        "152240085311"
+      ]
+    },
+    {
+      "id": "egl",
+      "status": "BLOCKED",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "native framebuffer",
+      "evidence": [
+        "152217442307 display unavailable"
+      ]
+    },
+    {
+      "id": "studio",
+      "status": "PASS",
+      "depends_on": [
+        "baseline"
+      ],
+      "acceptance": "scoped keyboard/mobile viewport smoke",
+      "evidence": [
+        "152240084887"
+      ]
+    },
+    {
+      "id": "release",
+      "status": "BLOCKED",
+      "depends_on": [
+        "cpg",
+        "ios",
+        "egl",
+        "studio"
+      ],
+      "acceptance": "trusted signature and independent review",
+      "evidence": []
+    }
+  ],
+  "note": "Historical gate states; new tests pending. Logical responsibilities only."
+}
