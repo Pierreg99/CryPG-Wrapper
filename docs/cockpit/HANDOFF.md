@@ -1,0 +1,3 @@
+# Handoff / Aufgabenübergabe
+
+Task: CryPG-Wrapper documentation cockpit. Owner: repository maintainer; next owner: reviewer (role, not an invoked agent). Source: `e05944b8547615ebe7e571a6ec41bcc17b8589d1`. Target: current docs branch HEAD; inspect before acting. Allowed paths: README.md, docs/cockpit/, assets/cockpit/, scripts/check_cockpit.py. Acceptance: preserve original documentation, verify links, audit scripts, inspect mobile/desktop rendering, keep implementation and CI unchanged. Evidence: [progress](PROGRESS.md). Rollback: discard branch or revert only this documentation commit. DE: Keine private Datenübertragung oder ungeprüfte Zusammenführung.

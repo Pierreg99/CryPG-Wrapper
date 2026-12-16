@@ -1,0 +1,3 @@
+# Handover / Betriebsübergabe
+
+Maintainer: repository owner. Checkout reviewed revision; inspect [scripts](SCRIPTS.md), [plan](PLAN.md), and [handoff](HANDOFF.md). Local command: `cargo test --workspace --locked`. Documentation audit: `python3 scripts/check_cockpit.py` (Python 3.10+ and Git). Do not run deployment, network, hardware or release operations without approval. Restore via Git history if documentation fails. Update evidence and script catalog whenever paths change. Open gaps: Review Wave 18 evidence; preserve existing wrapper ABI and script gates; address remaining simulator and EGL gaps only with explicit environment approval. DE: Keine produktive Freigabe; Betrieb und Pflege verbleiben beim Repository-Owner.
