@@ -55,3 +55,6 @@ Wave 16 follow-up: three-host logical library ownership passed; iOS simulator bo
 
 ## Astra Wave 17
 [Guide](docs/WAVE17.md) · [Evidence](docs/EVIDENCE-WAVE17.md) · [Federation](docs/FEDERATION-WAVE17.json). Wave 16 CI: CPG Linux/Windows passed; simulator migration and EGL metadata/download failure repaired in this draft; new acceptance pending.
+
+## Astra Wave 18
+[Guide](docs/WAVE18.md) · [Evidence](docs/EVIDENCE-WAVE18.md) · [Federation](docs/FEDERATION-WAVE18.json). CPG v2 native roundtrip verified on Linux, Windows and macOS ARM64; simulator launch and native EGL initialization remain open. New runtime tests pending.

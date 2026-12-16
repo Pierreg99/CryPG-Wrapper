@@ -66,3 +66,6 @@ Wave 16 follow-up: simulator boot diagnostics, matching-version EGL fallback fro
 
 ## Wave 17
 [Wave 17](WAVE17.md): independent CPG acceptance, actual simulator app evidence and bounded APT metadata failure handling.
+
+## Wave 18
+[Wave 18](WAVE18.md): three-host CPG runtime, installed iOS runtime selection and matching EGL dependencies. No release approval.

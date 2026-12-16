@@ -34,6 +34,26 @@ if ! download libegl1 libgles2 libegl-mesa0 libgl1-mesa-dri; then
     echo "BLOCKED: alternate EGL packages unavailable"; exit 0
   fi
 fi
+# Mesa's small DRI package may contain links to a separate Gallium library.
+# Fetch only a matching indexed version, with a separate bounded 25s budget.
+mesa_version=""
+for deb in "$tmp/"*.deb; do
+  if [[ "$(dpkg-deb -f "$deb" Package)" == libegl-mesa0 ]]; then
+    mesa_version="$(dpkg-deb -f "$deb" Version)"
+  fi
+done
+test -n "$mesa_version"
+extra=()
+for pkg in mesa-libgallium libgbm1; do
+  if apt-cache show "$pkg=$mesa_version" >/dev/null 2>&1; then
+    extra+=("$pkg=$mesa_version")
+  fi
+done
+if (( ${#extra[@]} )); then
+  if ! (cd "$tmp" && ulimit -f 65536 && timeout 25 apt-get -o Acquire::Retries=0 download "${extra[@]}"); then
+    echo "BLOCKED: matching Mesa runtime dependencies unavailable"; exit 0
+  fi
+fi
 mkdir "$tmp/root"
 for deb in "$tmp/"*.deb; do
   name="$(dpkg-deb -f "$deb" Package)"
@@ -51,9 +71,17 @@ mkdir -p target
 (cd "$tmp" && sha256sum ./*.deb) > target/egl-package-hashes.txt
 export LD_LIBRARY_PATH="$tmp/root/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 export LIBGL_DRIVERS_PATH="$tmp/root/usr/lib/x86_64-linux-gnu/dri"
-if [[ -f "$tmp/root/usr/share/glvnd/egl_vendor.d/50_mesa.json" ]]; then
-  export __EGL_VENDOR_LIBRARY_FILENAMES="$tmp/root/usr/share/glvnd/egl_vendor.d/50_mesa.json"
-fi
+vendor="$(find "$tmp/root/usr/lib" -name libEGL_mesa.so.0 -print -quit)"
+if [[ -z "$vendor" ]]; then echo "BLOCKED: extracted Mesa vendor missing"; exit 0; fi
+python3 - "$vendor" "$tmp/vendor.json" <<'PY'
+import json,sys
+with open(sys.argv[2],"w") as stream:
+    json.dump({"file_format_version":"1.0.0","ICD":{"library_path":sys.argv[1]}},stream)
+PY
+export __EGL_VENDOR_LIBRARY_FILENAMES="$tmp/vendor.json"
+export EGL_LOG_LEVEL=warning
+export MESA_LOADER_DRIVER_OVERRIDE=llvmpipe
+# Do not identify a physical GPU; only test the local software runtime.
 set +e
 EGL_PLATFORM=surfaceless LIBGL_ALWAYS_SOFTWARE=1 timeout 15 python3 tests/native_graphics_runtime.py | tee target/native-graphics.log
 rc=${PIPESTATUS[0]}

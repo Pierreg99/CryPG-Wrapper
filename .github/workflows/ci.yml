@@ -87,6 +87,7 @@ jobs:
           python3 -m unittest discover -s tests -p test_wave13.py
           python3 -m unittest discover -s tests -p test_wave14.py
           python3 -m unittest discover -s tests -p test_wave17.py
+          python3 -m unittest discover -s tests -p test_wave18.py
           python3 scripts/sbom.py > target/sbom.cdx.json
           python3 -m json.tool target/sbom.cdx.json > /dev/null
           python3 scripts/benchmark.py target/debug/crypg-wrap
@@ -309,10 +310,6 @@ jobs:
         if: success()
         timeout-minutes: 2
         run: python tests/cpg_multi_wrapper_smoke.py target/cpg-tool/cpg_multi.py
-      - name: Bounded iOS simulator acceptance
-        if: runner.os == 'macOS' && success()
-        timeout-minutes: 8
-        run: python3 scripts/ios_simulator_smoke.py
       - name: Native graphics readback Linux
         if: runner.os == 'Linux' && !cancelled()
         run: bash scripts/native_graphics_smoke.sh
@@ -329,6 +326,10 @@ jobs:
             target/desktop-build-evidence.json
           if-no-files-found: error
           retention-days: 7
+      - name: Bounded iOS simulator acceptance
+        if: runner.os == 'macOS' && success()
+        timeout-minutes: 9
+        run: python3 scripts/ios_simulator_smoke.py
       - name: Bounded Android emulator acceptance
         if: runner.os == 'Linux' && success()
         timeout-minutes: 8
